@@ -1,0 +1,486 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="author" content="MoonLiveDT">
+<meta name="description" content="PROFразвитие — сайт для детей и родителей о профессиях. Узнай какой путь подходит тебе, изучи профессии и начни своё развитие уже сегодня.">
+<meta property="og:title" content="PROFразвитие — Открой свой путь">
+<meta property="og:description" content="Сайт о профессиях для детей и родителей. Выбери свой путь и начни развиваться.">
+<meta property="og:image" content="/images/raznoe/5.png">
+<meta property="og:url" content="https://profrazvitie.online/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PROFразвитие — Открой свой путь">
+<meta name="twitter:description" content="Сайт о профессиях для детей и родителей. Выбери свой путь и начни развиваться.">
+<meta name="twitter:image" content="/images/raznoe/5.png">
+<meta name="theme-color" content="#010205">
+<title>PROFразвитие — Открой свой путь</title>
+<link rel="canonical" href="https://profrazvitie.online/">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/home-button.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700;900&family=Onest:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+<!-- Canvas BG -->
+<div id="scroll-bar"></div>
+<canvas id="bg-canvas"></canvas>
+<canvas id="particles-canvas"></canvas>
+<div class="noise"></div>
+
+<!-- Cursor -->
+<div id="cursor">
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav aria-label="Основная навигация">
+  <a href="/index.html" class="nav-logo">
+    <div class="nav-logo-mark">✦</div>
+    PROF<span>развитие</span>
+  </a>
+
+  <div class="nav-search">
+    <input type="text" id="search-input" placeholder="Найти профессию..." autocomplete="off" aria-label="Поиск профессии">
+    <div class="nav-search-icon">⌕</div>
+    <div class="search-dropdown" id="search-dropdown"></div>
+  </div>
+
+  <div class="nav-links">
+    <a href="#features" class="nav-link">Возможности</a>
+    <a href="#professions" class="nav-link">Профессии</a>
+    <a href="#how" class="nav-link">Как это работает</a>
+    <a href="/pages/KidMap.html" class="nav-link">🌌 Галактика</a>
+  </div>
+
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ MOBILE MENU ══ -->
+<div class="mob-overlay" id="mob-overlay"></div>
+<nav class="mob-menu" id="mob-menu" aria-label="Мобильное меню">
+  <div class="mob-menu-head">Навигация</div>
+  <a href="#features" class="mob-menu-link">✨ Возможности</a>
+  <a href="#professions" class="mob-menu-link">🔭 Профессии</a>
+  <a href="#how" class="mob-menu-link">⚙️ Как это работает</a>
+  <a href="#stories" class="mob-menu-link">💬 Истории</a>
+  <div class="mob-menu-divider"></div>
+  <div class="mob-menu-head">Разделы</div>
+  <a href="/pages/KidMap.html" class="mob-menu-link accent-link">🌌 Галактика профессий</a>
+  <a href="/pages/Parents.html" class="mob-menu-link parent-link">👨‍👩‍👧 Раздел для родителей</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- LEFT: content + path cards (path cards NOT changed) -->
+  <div class="hero-l">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      Исследуй мир профессий
+    </div>
+
+    <h1 class="hero-title">
+      <span id="hero-line1" style="opacity:0">Открой свой</span><br><em id="hero-line2"></em>
+    </h1>
+
+    <p class="hero-sub">
+      Интерактивная платформа для выбора профессии — для тех, кто ищет себя,
+      и для тех, кто помогает найти. Игры, видео, карьерная карта и AI-советник.
+    </p>
+
+    <!-- mini metrics row -->
+    <div class="hero-stats">
+      <div class="hero-stat-item">
+        <div class="hero-stat-num blue">8</div>
+        <div class="hero-stat-label">Сфер профессий</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num teal">100%</div>
+        <div class="hero-stat-label">Бесплатно</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num orange">2026</div>
+        <div class="hero-stat-label">Актуальные данные</div>
+      </div>
+    </div>
+
+    <!-- ═══ PATH CARDS — ОСТАВЛЕНЫ БЕЗ ИЗМЕНЕНИЙ ═══ -->
+    <div class="hero-paths">
+      <a href="/pages/KidMap.html" class="path-card child-card">
+        <span class="card-emoji">🚀</span>
+        <div class="card-label">Для тебя</div>
+        <h2 class="card-title">Я исследую профессии</h2>
+        <p class="card-desc">Играй, смотри, пробуй — и находи то, что зажигает тебя изнутри. Без скуки.</p>
+        <button class="card-btn">
+          Начать путь <span class="btn-arrow">→</span>
+        </button>
+      </a>
+      <a href="/pages/Parents.html" class="path-card parent-card">
+        <span class="card-emoji">👨‍👩‍👧</span>
+        <div class="card-label">Для вас</div>
+        <h2 class="card-title">Я помогаю выбрать</h2>
+        <p class="card-desc">Всё что нужно знать о профессии — ясно, наглядно и по делу. С AI-советником.</p>
+        <button class="card-btn">
+          Узнать больше <span class="btn-arrow">→</span>
+        </button>
+      </a>
+    </div>
+    <!-- ═══ END PATH CARDS ═══ -->
+  </div>
+
+  <!-- RIGHT: visual collage with photo slots -->
+  <div class="hero-r">
+    <div class="hero-visual">
+      <div class="hv-grid">
+        <div class="hv-cell a">
+          <div class="photo-slot">
+            <img src="/images/raznoe/11.png" alt="Интерактивная галактика профессий на платформе" loading="lazy">
+          </div>
+        </div>
+
+        <div class="hv-cell b">
+          <div class="photo-slot small">
+            <img src="/images/raznoe/13.jpg" alt="Подросток изучает профессии за компьютером" loading="lazy">
+          </div>
+        </div>
+
+        <div class="hv-cell c">
+          <div class="photo-slot small">
+            <img src="/images/raznoe/12.png" alt="Экран игры о профессиях" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating chips -->
+      <div class="hv-chip c1">
+
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Листай
+  </div>
+</section>
+
+<!-- ══ SECTION: FEATURES / Что внутри платформы ══ -->
+<div class="section" id="features">
+  <div class="section-head">
+    <div class="section-tag">Что внутри</div>
+    <h2 class="section-title">Всё для осознанного<br>выбора профессии</h2>
+    <p class="section-sub">Четыре инструмента, которые работают вместе — от первого знакомства с миром профессий до конкретного следующего шага.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="fc-media">
+        <div class="photo-slot">
+          <img src="/images/raznoe/1.jpg" alt="Галактика профессий — карта из 8 сфер" loading="lazy">
+        </div>
+      </div>
+      <div class="fc-body">
+        <div class="fc-kicker">Интерактив</div>
+        <div class="fc-title">Галактика профессий</div>
+        <div class="fc-desc">Летай по карте 8 сфер, собирай кристаллы и открывай миры — учёба в формате игры.</div>
+        <a href="/pages/KidMap.html" class="fc-cta">Открыть галактику →</a>
+      </div>
+    </div>
+
+    <div class="feature-card">
+      <div class="fc-media">
+        <div class="photo-slot">
+          <img src="/images/raznoe/6.png" alt="Игра «Юный Код-Архитектор» — сборка алгоритмов из блоков" loading="lazy">
+        </div>
+      </div>
+      <div class="fc-body">
+        <div class="fc-kicker">Практика</div>
+        <div class="fc-title">Игра «Юный Код-Архитектор»</div>
+        <div class="fc-desc">Собирай алгоритмы из блоков, запускай код и проходи миссии — почувствуй, каково быть программистом.</div>
+        <a href="/pages/KidGame.html" class="fc-cta">Играть →</a>
+      </div>
+    </div>
+
+    <div class="feature-card">
+      <div class="fc-media">
+        <div class="photo-slot">
+          <img src="/images/raznoe/2.jpg" alt="Аналитика рынка труда: спрос и зарплаты по профессиям" loading="lazy">
+        </div>
+      </div>
+      <div class="fc-body">
+        <div class="fc-kicker">Аналитика</div>
+        <div class="fc-title">Рынок труда и зарплаты</div>
+        <div class="fc-desc">Актуальные цифры: спрос, зарплаты по уровням, учебные заведения, порог входа — для каждой профессии.</div>
+        <a href="/pages/Parents.html" class="fc-cta">Смотреть данные →</a>
+      </div>
+    </div>
+
+    <div class="feature-card">
+      <div class="fc-media">
+        <div class="photo-slot">
+          <img src="/images/raznoe/3.jpg" alt="AI-советник для родителей отвечает на вопросы о профессиях" loading="lazy">
+        </div>
+      </div>
+      <div class="fc-body">
+        <div class="fc-kicker">Умный помощник</div>
+        <div class="fc-title">AI-советник для родителей</div>
+        <div class="fc-desc">Задавайте вопросы про любую профессию — получайте честные ответы с плюсами и минусами.</div>
+        <a href="/pages/Parents.html" class="fc-cta">Спросить AI →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ PROFESSIONS PREVIEW ══ -->
+<div class="section" id="professions">
+  <div class="section-head">
+    <div class="section-tag">Направления</div>
+    <h2 class="section-title">8 миров профессий<br>ждут тебя</h2>
+    <p class="section-sub">Каждая сфера — это целая вселенная возможностей. Найди свою.</p>
+  </div>
+
+  <div class="prof-grid" id="prof-grid"></div>
+
+  <div class="stats-row" id="stats-row">
+    <div class="stat-item">
+      <div class="stat-num" data-target="8" style="color:var(--child)">0</div>
+      <div class="stat-label">Сфер профессий</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="6" style="color:var(--accent)">0</div>
+      <div class="stat-label">Направлений открыто</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="8" style="color:#bf60ff">0</div>
+      <div class="stat-label">Российских легенд IT</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="100" style="color:var(--parent)">0</div>
+      <div class="stat-label">% бесплатно</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION: SHOWCASE / Как это выглядит ══ -->
+<div class="section" id="showcase">
+  <div class="section-head">
+    <div class="section-tag">Живая платформа</div>
+    <h2 class="section-title">Как это выглядит</h2>
+    <p class="section-sub">Несколько кадров того, что ждёт тебя и ребёнка внутри.</p>
+  </div>
+
+  <div class="showcase">
+    <div class="showcase-hero">
+      <div class="photo-slot">
+        <img src="/images/raznoe/5.png" alt="изображение галактика профессий" loading="lazy">
+      </div>
+      <div class="showcase-hero-caption">
+        <div class="shc-badge">🌌 Главная</div>
+        <div class="shc-text">Галактика профессий — карта развития</div>
+      </div>
+    </div>
+
+    <div class="showcase-side">
+      <div class="showcase-mini">
+        <div class="photo-slot small">
+          <img src="/images/raznoe/7.png" alt="Игра «Код-Архитектор»" loading="lazy">
+        </div>
+        <div class="showcase-mini-label"><div class="shm-dot"></div>Игра «Код-Архитектор»</div>
+      </div>
+      <div class="showcase-mini">
+        <div class="photo-slot small">
+          <img src="/images/raznoe/8.png" alt="Раздел для родителей" loading="lazy">
+        </div>
+        <div class="showcase-mini-label"><div class="shm-dot" style="background:var(--parent)"></div>Раздел для родителей</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION: HOW IT WORKS ══ -->
+<div class="section" id="how">
+  <div class="section-head">
+    <div class="section-tag">Как это работает</div>
+    <h2 class="section-title">Три шага<br>к выбору профессии</h2>
+    <p class="section-sub">Путь ребёнка и родителя на платформе — от первого клика до принятого решения.</p>
+  </div>
+
+  <div class="steps" id="steps">
+    <div class="step">
+      <div class="step-media">
+        <div class="photo-slot">
+          <img src="/images/raznoe/4.png" alt="Шаг 1 — исследуй галактику профессий" loading="lazy">
+        </div>
+        <div class="step-num-floating" style="color:var(--child-hi)">01</div>
+      </div>
+      <div class="step-body">
+        <div class="step-title">Исследуй галактику</div>
+        <div class="step-desc">Летай по интерактивной карте профессий, собирай кристаллы, выполняй квесты и открывай новые миры.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-media">
+        <div class="photo-slot">
+          <img src="/images/raznoe/9.png" alt="Шаг 2 — изучай профессии глубже: видео, уроки, код" loading="lazy">
+        </div>
+        <div class="step-num-floating" style="color:var(--accent)">02</div>
+      </div>
+      <div class="step-body">
+        <div class="step-title">Изучай глубже</div>
+        <div class="step-desc">Смотри видеоинтервью с профессионалами, проходи уроки и пробуй писать настоящий код прямо в браузере.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-media">
+        <div class="photo-slot">
+          <img src="/images/raznoe/10.png" alt="Шаг 3 — сделай выбор: тест на подходящую профессию" loading="lazy">
+        </div>
+        <div class="step-num-floating" style="color:var(--parent-hi)">03</div>
+      </div>
+      <div class="step-body">
+        <div class="step-title">Делай выбор</div>
+        <div class="step-desc">Пройди тест «какая профессия тебе подойдёт» — и получи персональный результат с конкретным следующим шагом.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION: DAILY LIFE STRIP ══ -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-tag">Профессия = жизнь</div>
+    <h2 class="section-title">Один день из жизни</h2>
+    <p class="section-sub">Не только теория: смотри, как устроена работа изнутри — от офиса программиста до операционной хирурга.</p>
+  </div>
+
+  <div class="life-strip" id="life-strip">
+    <div class="life-card">
+      <div class="photo-slot small">
+        <img src="/images/prof/1.jpg" alt="Картинка программист" loading="lazy">
+      </div>
+      <div class="life-label">Программист</div>
+    </div>
+    <div class="life-card">
+      <div class="photo-slot small">
+        <img src="/images/prof/2.jpg" alt="Картинка дизайнера" loading="lazy">
+      </div>
+      <div class="life-label">Дизайнер</div>
+    </div>
+    <div class="life-card">
+      <div class="photo-slot small">
+        <img src="/images/prof/3.jpg" alt="Картинка врача" loading="lazy">
+      </div>
+      <div class="life-label">Врач</div>
+    </div>
+    <div class="life-card">
+      <div class="photo-slot small">
+        <img src="/images/prof/4.jpg" alt="Картинка инженера" loading="lazy">
+      </div>
+      <div class="life-label">Инженер</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION: STORIES ══ -->
+<div class="section" id="stories">
+  <div class="section-head">
+    <div class="section-tag">Истории</div>
+    <h2 class="section-title">Что говорят родители и дети</h2>
+    <p class="section-sub">Живые отзывы тех, кто уже прошёл через выбор профессии с нашей платформой.</p>
+  </div>
+
+  <div class="stories-grid" id="stories-grid">
+    <div class="story-card">
+      <div class="story-quote-mark">"</div>
+      <p class="story-text">Сын в 13 лет сам нашёл раздел программирования, прошёл квесты и понял, что хочет учиться на разработчика. Раньше мы и не подозревали об интересе.</p>
+      <div class="story-author">
+        <div class="story-avatar">
+          <div class="photo-slot tiny">
+            <img src="/images/avatar/3.png" alt="аватар 1" loading="lazy">
+          </div>
+        </div>
+        <div>
+          <div class="story-name">Мария К.</div>
+          <div class="story-role">Мама двух детей, Москва</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-quote-mark" style="color:var(--accent)">"</div>
+      <p class="story-text">Дочь хотела стать врачом, а после изучения профиля Медицины поняла, что IT-медицина ей ближе. Это совсем другая траектория — и правильная именно для неё.</p>
+      <div class="story-author">
+        <div class="story-avatar">
+          <div class="photo-slot tiny">
+            <img src="/images/avatar/2.png" alt="аватар 2" loading="lazy">
+          </div>
+        </div>
+        <div>
+          <div class="story-name">Алексей В.</div>
+          <div class="story-role">Отец, Санкт-Петербург</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-quote-mark" style="color:var(--parent-hi)">"</div>
+      <p class="story-text">AI-советник ответил честно — объяснил и плюсы, и минусы дизайна. Не рекламный буклет, а разговор с умным человеком. Нам это очень помогло.</p>
+      <div class="story-author">
+        <div class="story-avatar">
+          <div class="photo-slot tiny">
+            <img src="/images/avatar/1.png" alt="аватар 3" loading="lazy">
+          </div>
+        </div>
+        <div>
+          <div class="story-name">Елена С.</div>
+          <div class="story-role">Мама, Казань</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CTA ══ -->
+<div class="cta-banner" id="cta">
+  <h2 class="cta-title">Готов начать<br>исследование?</h2>
+  <p class="cta-sub">Галактика профессий уже ждёт тебя. Вход свободный.</p>
+  <div class="cta-btns">
+    <a href="/pages/KidMap.html" class="cta-btn primary">🚀 Открыть галактику</a>
+    <a href="/pages/Parents.html" class="cta-btn secondary">👨‍👩‍👧 Раздел для родителей</a>
+  </div>
+</div>
+
+<button id="sound-toggle" title="Звук">🔊</button>
+
+<footer>
+  <a href="/index.html" class="footer-logo">PROF<span>развитие</span></a>
+  <div class="footer-links">
+    <a href="#features" class="footer-link">Возможности</a>
+    <a href="#professions" class="footer-link">Профессии</a>
+    <a href="/pages/KidMap.html" class="footer-link">Галактика</a>
+    <a href="/pages/Parents.html" class="footer-link">Родителям</a>
+  </div>
+  <div class="footer-copy">© 2026 PROFразвитие</div>
+</footer>
+
+
+<script src="js/index.js"></script>
+</body>
+</html>

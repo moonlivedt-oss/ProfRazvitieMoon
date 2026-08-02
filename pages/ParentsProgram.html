@@ -1,0 +1,563 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="MoonLiveDT">
+<meta name="description" content="Всё о профессии программист — зарплаты, навыки, путь в профессию. Подробный разбор для родителей на PROFразвитие.">
+<meta property="og:title" content="Программирование — PROFразвитие для родителей">
+<meta property="og:description" content="Подробно о профессии программист: что нужно знать, сколько зарабатывают и с чего начать ребёнку.">
+<meta property="og:image" content="/images/raznoe/14.jpg">
+<meta property="og:type" content="website">
+<title>Программирование — PROFразвитие для родителей</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/programming.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- 2GIS Maps API -->
+<script src="https://mapgl.2gis.com/api/js/v1"></script>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="../css/parentsprogram.css">
+</head>
+<body>
+
+<div id="scroll-ribbon"></div>
+<div class="noise"></div>
+<div id="spb"></div>
+<div id="cur"><div id="cur-dot"></div><div id="cur-ring"></div></div>
+<div class="ai-overlay" id="ai-overlay" onclick="closeAI()"></div>
+
+<!-- STICKY MINIMAP -->
+<div id="minimap">
+  <div class="mm-dot" data-section="verdict"   data-label="Вердикт"></div>
+  <div class="mm-dot" data-section="roadmap"   data-label="Дорожная карта"></div>
+  <div class="mm-dot" data-section="market"    data-label="Рынок труда"></div>
+  <div class="mm-dot" data-section="salary"    data-label="Зарплаты"></div>
+  <div class="mm-dot" data-section="unis"      data-label="Учебные заведения"></div>
+  <div class="mm-dot" data-section="daily"     data-label="Рабочий день"></div>
+  <div class="mm-dot" data-section="specs"     data-label="Специализации"></div>
+  <div class="mm-dot" data-section="questions" data-label="Вопросы ребёнку"></div>
+  <div class="mm-dot" data-section="stories"   data-label="Истории"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="/index.html" class="nav-logo">
+    <div class="nav-logo-mark">✦</div>
+    PROF<span>развитие</span>
+  </a>
+  <div class="nav-r">
+    <a href="/pages/Parents.html" class="nav-link">← Все профессии</a>
+    <button class="ai-btn" onclick="openAI()"><div class="ai-dot"></div>AI-советник</button>
+  </div>
+  <button class="nav-ham" id="nav-ham" aria-label="Меню" onclick="toggleMobNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div id="mob-nav">
+  <a href="#sec-verdict"   class="mob-nav-link" onclick="navGo('verdict')"><span class="mob-nav-ic">🏠</span>Обзор</a>
+  <a href="#sec-roadmap"   class="mob-nav-link" onclick="navGo('roadmap')"><span class="mob-nav-ic">🗺</span>Дорожная карта</a>
+  <a href="#sec-market"    class="mob-nav-link" onclick="navGo('market')"><span class="mob-nav-ic">📊</span>Рынок труда</a>
+  <a href="#sec-salary"    class="mob-nav-link" onclick="navGo('salary')"><span class="mob-nav-ic">💰</span>Зарплаты</a>
+  <a href="#sec-unis"      class="mob-nav-link" onclick="navGo('unis')"><span class="mob-nav-ic">🎓</span>Учебные заведения</a>
+  <a href="#sec-map"       class="mob-nav-link" onclick="navGo('map')"><span class="mob-nav-ic">📍</span>Карта ВУЗов</a>
+  <a href="#sec-compare"   class="mob-nav-link" onclick="navGo('compare')"><span class="mob-nav-ic">⚖️</span>Сравнение</a>
+  <a href="#sec-daily"     class="mob-nav-link" onclick="navGo('daily')"><span class="mob-nav-ic">☕</span>Рабочий день</a>
+  <a href="#sec-specs"     class="mob-nav-link" onclick="navGo('specs')"><span class="mob-nav-ic">⚙️</span>Специализации</a>
+  <a href="#sec-questions" class="mob-nav-link" onclick="navGo('questions')"><span class="mob-nav-ic">💬</span>Вопросы ребёнку</a>
+  <a href="#sec-stories"   class="mob-nav-link" onclick="navGo('stories')"><span class="mob-nav-ic">📖</span>Истории</a>
+  <a href="#sec-calc"      class="mob-nav-link" onclick="navGo('calc')"><span class="mob-nav-ic">🧮</span>Калькулятор карьеры</a>
+  <div class="mob-nav-divider"></div>
+  <a href="/pages/Parents.html" class="mob-nav-link"><span class="mob-nav-ic">←</span>Все профессии</a>
+  <button class="mob-nav-ai" onclick="closeMobNav();openAI()"><div class="ai-dot"></div>Открыть AI-советника</button>
+</div>
+
+<!-- HERO -->
+<div class="page-hero" id="sec-verdict">
+  <div style="max-width:1200px;margin:0 auto;padding:0 40px;">
+    <!-- Parallax orbs -->
+    <div class="hero-orb" id="orb1" style="width:400px;height:400px;background:rgba(37,99,235,.06);top:-100px;right:-80px;"></div>
+    <div class="hero-orb" id="orb2" style="width:280px;height:280px;background:rgba(201,150,58,.05);bottom:-60px;left:10%;"></div>
+    <div class="breadcrumb">
+      <a href="/index.html">Главная</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="/pages/Parents.html">Для родителей</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Программирование</span>
+    </div>
+
+    <div class="hero-grid">
+      <div style="animation:heroRise .5s ease both .1s;">
+        <div class="hero-badge">💻 Технологии</div>
+        <h1 class="hero-title">Программирование</h1>
+        <p class="hero-sub">Разработка программного обеспечения, веб-приложений, мобильных сервисов и систем искусственного интеллекта.</p>
+
+        <div class="verdict-row">
+          <div class="verdict-chip">
+            <span class="vc-icon">📈</span>
+            Спрос: <span class="vc-val green">Очень высокий</span>
+          </div>
+          <div class="verdict-chip">
+            <span class="vc-icon">🎓</span>
+            Порог входа: <span class="vc-val orange">Средний</span>
+          </div>
+          <div class="verdict-chip">
+            <span class="vc-icon">⏱</span>
+            До работы: <span class="vc-val blue">2–3 года</span>
+          </div>
+        </div>
+
+        <!-- Mobile compact stats row (≤900px) -->
+        <div class="hero-stats-mob">
+          <div class="hs-mob-item">
+            <div class="hs-mob-val">180 000 ₽</div>
+            <div class="hs-mob-lbl">Средняя зарплата</div>
+          </div>
+          <div class="hs-mob-item">
+            <div class="hs-mob-val">85 000+</div>
+            <div class="hs-mob-lbl">Вакансий сейчас</div>
+          </div>
+          <div class="hs-mob-item">
+            <div class="hs-mob-val">+34%</div>
+            <div class="hs-mob-lbl">Рост спроса</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stats" style="animation:heroRise .5s ease both .2s;">
+        <div class="hs-item">
+          <div class="hs-label">Средняя зарплата</div>
+          <div class="hs-value">180 000 ₽</div>
+          <div class="hs-sub">опытный специалист, Москва</div>
+        </div>
+        <div class="hs-div"></div>
+        <div class="hs-item">
+          <div class="hs-label">Открытых вакансий</div>
+          <div class="hs-value">85 000+</div>
+          <div class="hs-sub">прямо сейчас на hh.ru</div>
+        </div>
+        <div class="hs-div"></div>
+        <div class="hs-item">
+          <div class="hs-label">Рост спроса</div>
+          <div class="hs-value">+34%</div>
+          <div class="hs-sub">за последние 2 года</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO STRIP (3 тематических фото) -->
+    <div class="hero-photo-strip">
+      <div class="hero-photo-cell">
+        <div class="photo-slot">
+          <img src="/images/raznoe/14.jpg" alt="Фото командной работы программистов" loading="lazy">
+        </div>
+      </div>
+      <div class="hero-photo-cell">
+        <div class="photo-slot small">
+          <img src="/images/raznoe/15.jpg" alt="Фото веб-разработки" loading="lazy">
+        </div>
+      </div>
+      <div class="hero-photo-cell">
+        <div class="photo-slot small">
+          <img src="/images/raznoe/16.jpg" alt="Фото защиты продукта программиста" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs" style="max-width:1200px;margin:0 auto;padding:0 40px;">
+    <div id="tab-indicator"></div>
+    <div class="tab active" onclick="scrollSection('verdict')">Обзор</div>
+    <div class="tab" onclick="scrollSection('roadmap')">Дорожная карта</div>
+    <div class="tab" onclick="scrollSection('market')">Рынок труда</div>
+    <div class="tab" onclick="scrollSection('salary')">Зарплаты</div>
+    <div class="tab" onclick="scrollSection('unis')">ВУЗы</div>
+    <div class="tab" onclick="scrollSection('map')">📍 Карта</div>
+    <div class="tab" onclick="scrollSection('compare')">Сравнение</div>
+    <div class="tab" onclick="scrollSection('questions')">Вопросы ребёнку</div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- ROADMAP -->
+  <div class="section" id="sec-roadmap">
+    <div class="sec-eyebrow" data-reveal="left">Путь развития</div>
+    <h2 class="sec-title"><span class="sec-title-inner">Дорожная карта</span></h2>
+    <p class="sec-sub" data-reveal="up" data-delay="2">Интерактивная шкала от сегодня до первой работы. Нажмите на шаг чтобы раскрыть детали.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;">
+      <div class="roadmap" id="roadmap"></div>
+      <div style="position:sticky;top:84px;">
+        <div id="rm-preview" style="background:var(--surface);border-radius:var(--r-xl);border:1px solid var(--border);padding:28px;box-shadow:var(--shadow-md);min-height:180px;">
+          <div style="font-size:32px;margin-bottom:12px;">🗺</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:20px;color:var(--navy);margin-bottom:8px;">Нажмите на любой шаг</div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.65;">Чтобы увидеть подробности: что изучать, куда записаться, сколько времени займёт каждый этап.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARKET -->
+  <div class="section" id="sec-market">
+    <div class="sec-eyebrow" data-reveal="left">Аналитика</div>
+    <h2 class="sec-title"><span class="sec-title-inner">Рынок труда</span></h2>
+    <p class="sec-sub" data-reveal="up" data-delay="2">Данные о спросе и распределении по специализациям.</p>
+    <div class="charts-grid">
+      <div class="chart-card" data-reveal="up" data-delay="1">
+        <div class="chart-title">Спрос за 5 лет</div>
+        <div class="chart-sub">Индекс количества вакансий (2020 = 100)</div>
+        <div class="line-chart-wrap">
+          <svg class="line-chart-svg" id="demand-chart" viewBox="0 0 400 130" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+      <div class="chart-card" data-reveal="up" data-delay="2">
+        <div class="chart-title">Топ специализации</div>
+        <div class="chart-sub">Доля спроса по направлениям, 2025</div>
+        <div class="bar-chart" id="spec-chart"></div>
+      </div>
+    </div>
+
+    <!-- NEW: Language popularity + growth forecast -->
+    <div class="market-extra">
+      <div class="market-chart-card lang-bar-card" id="lang-chart-card">
+        <h4>Популярность языков</h4>
+        <div class="mcc-sub">Доля вакансий по основному языку программирования, 2025</div>
+        <div id="lang-bars"></div>
+      </div>
+
+      <div class="market-chart-card" id="forecast-chart-card">
+        <h4>Прогноз роста до 2030</h4>
+        <div class="mcc-sub">Количество IT-вакансий в России, тысячи</div>
+        <div class="forecast-chart-wrap">
+          <svg class="forecast-svg" id="forecast-chart" viewBox="0 0 400 200" preserveAspectRatio="none"></svg>
+        </div>
+        <div class="forecast-legend">
+          <div class="fc-leg-item"><div class="fc-leg-dot" style="background:var(--accent);"></div>Фактические данные</div>
+          <div class="fc-leg-item"><div class="fc-leg-dot" style="background:var(--gold);border:2px dashed var(--gold);background:transparent;"></div>Прогноз</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SALARY -->
+  <div class="section" id="sec-salary">
+    <div class="sec-eyebrow" data-reveal="left">Финансы</div>
+    <h2 class="sec-title"><span class="sec-title-inner">Зарплаты по уровням</span></h2>
+    <p class="sec-sub" data-reveal="up" data-delay="2">Реальные данные рынка по Москве, 2025 год.</p>
+    <div class="salary-grid" id="salary-grid"></div>
+
+    <!-- NEW: City comparison -->
+    <div class="city-sal-wrap">
+      <div class="city-sal-title">Сравнение зарплат по городам</div>
+      <div class="city-sal-sub">Медианная зарплата middle-разработчика (3+ года опыта), 2025</div>
+      <div class="city-sal-grid" id="city-sal-grid"></div>
+    </div>
+
+    <div class="section-disclaimer">
+      💡 <b>Что важно понимать:</b> удалённая работа уравняла зарплаты — из любого региона можно устроиться в московскую или зарубежную компанию. Разница между городами сокращается каждый год.
+    </div>
+  </div>
+
+  <!-- UNIVERSITIES -->
+  <div class="section" id="sec-unis">
+    <div class="sec-eyebrow" data-reveal="left">Образование</div>
+    <h2 class="sec-title"><span class="sec-title-inner">Учебные заведения</span></h2>
+    <p class="sec-sub" data-reveal="up" data-delay="2">Университеты с сильными IT-направлениями. Фильтр по городу.</p>
+    <div class="uni-filters" id="uni-filters"></div>
+    <div class="uni-grid" id="uni-grid"></div>
+  </div>
+
+  <!-- NEW: MAP OF UNIVERSITIES (2GIS) -->
+  <div class="section" id="sec-map">
+    <div class="sec-eyebrow" data-reveal="left">География</div>
+    <h2 class="sec-title"><span class="sec-title-inner">Карта ВУЗов</span></h2>
+    <p class="sec-sub" data-reveal="up" data-delay="2">Интерактивная карта ВУЗов России с IT-направлениями. Нажмите на маркер, чтобы узнать детали.</p>
+
+    <div class="map-wrap" id="map-wrap">
+      <div class="map-controls">
+        <input type="text" class="map-search-input" id="map-search" placeholder="Поиск по названию…" autocomplete="off">
+        <div class="map-city-chips" id="map-city-chips"></div>
+        <div class="map-uni-count" id="map-uni-count"></div>
+        <div class="map-legend">
+          <div class="map-legend-item"><div class="map-legend-dot" style="background:#2563eb;"></div>Москва</div>
+          <div class="map-legend-item"><div class="map-legend-dot" style="background:#dc2626;"></div>СПб</div>
+          <div class="map-legend-item"><div class="map-legend-dot" style="background:#059669;"></div>Регионы</div>
+        </div>
+      </div>
+      <div id="map-container"></div>
+      <div class="map-info" id="map-info">
+        <button class="map-info-close" onclick="closeMapInfo()">✕</button>
+        <div class="map-info-header">
+          <div class="map-info-logo" id="mi-logo">🎓</div>
+          <div>
+            <div class="map-info-name" id="mi-name">—</div>
+            <div class="map-info-city" id="mi-city">—</div>
+          </div>
+        </div>
+        <div class="map-info-stats">
+          <div class="mi-stat"><div class="mi-stat-val" id="mi-rating">—</div><div class="mi-stat-lbl">Рейтинг</div></div>
+          <div class="mi-stat"><div class="mi-stat-val" id="mi-ege">—</div><div class="mi-stat-lbl">ЕГЭ</div></div>
+          <div class="mi-stat"><div class="mi-stat-val" id="mi-cost">—</div><div class="mi-stat-lbl">Стоимость</div></div>
+        </div>
+        <a class="map-info-btn" id="mi-link" href="#" target="_blank" rel="noopener">Перейти на сайт ВУЗа →</a>
+      </div>
+    </div>
+
+    <div class="section-disclaimer">
+      🗺 Карта работает на API 2ГИС. Отмечены только ВУЗы с сильными IT-программами из подборки выше. Координаты указаны приблизительно.
+    </div>
+  </div>
+
+  <!-- NEW: PROFESSION COMPARISON -->
+  <div class="section" id="sec-compare">
+    <div class="sec-eyebrow" data-reveal="left">В контексте</div>
+    <h2 class="sec-title"><span class="sec-title-inner">Сравнение с другими профессиями</span></h2>
+    <p class="sec-sub" data-reveal="up" data-delay="2">Как программирование выглядит рядом с другими популярными профессиями. Оценка по 5-балльной шкале.</p>
+
+    <div class="prof-compare-wrap">
+      <div class="pc-table-wrap">
+        <table class="pc-table">
+          <thead>
+            <tr>
+              <th>Профессия</th>
+              <th>Зарплата</th>
+              <th>Спрос</th>
+              <th>До работы</th>
+              <th>Стресс</th>
+              <th>Удалёнка</th>
+              <th>Свобода</th>
+            </tr>
+          </thead>
+          <tbody id="pc-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-disclaimer">
+      💡 Данные по медианным зарплатам и срокам обучения за 2025 год. «До работы» — от старта обучения до реального трудоустройства.
+    </div>
+  </div>
+
+  <!-- DAILY LIFE – horizontal sticky scroll -->
+  <div id="sec-daily-outer">
+    <div class="section" id="sec-daily" style="padding-bottom:0;">
+      <div class="sec-eyebrow" data-reveal="left">Изнутри профессии</div>
+      <h2 class="sec-title"><span class="sec-title-inner">Что программист делает каждый день</span></h2>
+      <p class="sec-sub" data-reveal="up" data-delay="2">Прокручивайте вниз — карточки сменяют друг друга.</p>
+    </div>
+    <!-- sticky track -->
+    <div id="daily-sticky">
+      <div id="daily-progress-bar"></div>
+      <div id="daily-track">
+        <div id="daily-cards-runner"></div>
+      </div>
+      <div id="daily-dots"></div>
+    </div>
+  </div>
+
+  <!-- SPECIALIZATIONS -->
+  <div class="section" id="sec-specs">
+    <div class="sec-eyebrow" data-reveal="left">Направления</div>
+    <h2 class="sec-title"><span class="sec-title-inner">Какие бывают программисты</span></h2>
+    <p class="sec-sub" data-reveal="up" data-delay="2">Программирование — это не одна профессия, а целый спектр специализаций с разным характером работы.</p>
+    <div id="specs-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:8px;"></div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div class="section" id="sec-questions">
+    <div class="sec-eyebrow" data-reveal="left">Для разговора дома</div>
+    <h2 class="sec-title"><span class="sec-title-inner">Вопросы ребёнку</span></h2>
+    <p class="sec-sub" data-reveal="up" data-delay="2">Подсказки для домашнего разговора — как понять настоящий интерес, а не сиюминутное увлечение.</p>
+    <div class="questions-grid" id="questions-grid"></div>
+  </div>
+
+  <!-- STORIES -->
+  <div class="section" id="sec-stories">
+    <div class="sec-eyebrow" data-reveal="left">Истории</div>
+    <h2 class="sec-title"><span class="sec-title-inner">Родители, которые прошли этот путь</span></h2>
+    <div class="testi-grid" id="testi-grid"></div>
+  </div>
+
+  <!-- CAREER CALCULATOR -->
+  <div class="section" id="sec-calc">
+    <div class="sec-eyebrow" data-reveal="left">Персональный прогноз</div>
+    <h2 class="sec-title"><span class="sec-title-inner">Калькулятор карьеры</span></h2>
+    <p class="sec-sub" data-reveal="up" data-delay="2">Введи возраст ребёнка — и увидишь реалистичный путь: когда первая работа, какая зарплата и через сколько лет Middle и Senior.</p>
+    <div class="calc-wrap">
+      <div class="calc-row">
+        <div>
+          <div class="calc-label">Возраст ребёнка сейчас</div>
+          <div class="calc-age-ctrl">
+            <button class="calc-age-btn" onclick="calcAge(-1)">−</button>
+            <div class="calc-age-val" id="calc-age-display">12</div>
+            <button class="calc-age-btn" onclick="calcAge(+1)">+</button>
+          </div>
+          <div style="margin-top:12px;font-size:13px;color:var(--muted);line-height:1.6;" id="calc-hint"></div>
+        </div>
+        <div class="calc-result-box" id="calc-result-box">
+          <div class="crb-item">
+            <div class="crb-val" id="crb-junior">—</div>
+            <div class="crb-lbl">Junior (год)</div>
+          </div>
+          <div class="crb-item">
+            <div class="crb-val" id="crb-middle">—</div>
+            <div class="crb-lbl">Middle (год)</div>
+          </div>
+          <div class="crb-item">
+            <div class="crb-val" id="crb-senior">—</div>
+            <div class="crb-lbl">Senior (год)</div>
+          </div>
+        </div>
+      </div>
+      <div class="calc-timeline" id="calc-timeline"></div>
+    </div>
+  </div>
+
+  <!-- NEW: REPORT FOR PARENTS -->
+  <div class="section" id="sec-report">
+    <div class="sec-eyebrow" data-reveal="left">Итог</div>
+    <h2 class="sec-title"><span class="sec-title-inner">Краткий отчёт для родителя</span></h2>
+    <p class="sec-sub" data-reveal="up" data-delay="2">Основные выводы в одном месте. Можно распечатать или сохранить в PDF для обсуждения в семье.</p>
+
+    <div class="report-wrap" id="report-wrap">
+      <div class="report-head">
+        <div class="report-title">Программирование — краткая сводка</div>
+        <button class="report-print-btn" onclick="window.print()">
+          <span>🖨</span> Печать / PDF
+        </button>
+      </div>
+
+      <div class="report-grid">
+        <div class="report-card highlight">
+          <h5>💡 Кратко</h5>
+          <p>Программирование — одна из самых быстрорастущих профессий с высокой зарплатой, гибким графиком и возможностью работать из любой точки мира.</p>
+        </div>
+
+        <div class="report-card">
+          <h5>💰 Зарплата</h5>
+          <p><b>Junior:</b> 80–130k ₽<br><b>Middle:</b> 180–280k ₽<br><b>Senior:</b> 300–600k ₽<br>Удалёнка доступна с 1-го дня.</p>
+        </div>
+
+        <div class="report-card">
+          <h5>🎓 Образование</h5>
+          <p>Высшее образование желательно, но не обязательно. Важнее: портфолио проектов, GitHub и реальный опыт. Топ-ВУЗы: МФТИ, ИТМО, ВШЭ, МГУ.</p>
+        </div>
+
+        <div class="report-card">
+          <h5>⏱ Время до работы</h5>
+          <p>2–3 года от первой строки кода до первой работы. Многие школьники получают оффер к 20 годам.</p>
+        </div>
+
+        <div class="report-card">
+          <h5>📈 Перспективы</h5>
+          <p>+34% рост спроса за последние 2 года. Россия испытывает дефицит IT-кадров — нехватка ~500 000 специалистов.</p>
+        </div>
+
+        <div class="report-card">
+          <h5>🚀 С чего начать</h5>
+          <p><b>10–12 лет:</b> Scratch, Roblox Studio<br><b>12–14 лет:</b> Python<br><b>13–15 лет:</b> HTML, CSS, JavaScript<br><b>14+:</b> Первые проекты, GitHub</p>
+        </div>
+
+        <div class="report-card">
+          <h5>⚠️ Чего не будет</h5>
+          <p>Не будет обещаний «быстрых денег». Это трудная профессия, требующая постоянного обучения и любви к решению сложных задач.</p>
+        </div>
+
+        <div class="report-card">
+          <h5>🎯 Ключевые качества</h5>
+          <p>Усидчивость, логическое мышление, любознательность, английский язык на базовом уровне, готовность учиться всю жизнь.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</div><!-- /content -->
+
+<!-- AI PANEL -->
+<div class="ai-panel" id="ai-panel">
+  <div class="ai-header">
+    <div class="ai-header-ic">🤖</div>
+    <div class="ai-header-text">
+      <div class="ai-header-title">AI-советник</div>
+      <div class="ai-header-sub">О программировании и не только</div>
+    </div>
+    <button class="ai-close" onclick="closeAI()">✕</button>
+  </div>
+  <div class="ai-messages" id="ai-msgs">
+    <div class="msg ai">
+      <div class="msg-avatar">AI</div>
+      <div>
+        <div class="msg-bubble">Вы изучаете профессию «Программирование». Могу ответить на любые вопросы — о перспективах, учёбе, или как понять подойдёт ли это вашему ребёнку.</div>
+        <div class="msg-time">Сейчас</div>
+      </div>
+    </div>
+  </div>
+  <div class="ai-quickq">
+    <button class="qq-btn" onclick="askQuick(this)">С чего начать в 12 лет?</button>
+    <button class="qq-btn" onclick="askQuick(this)">Стоит ли идти в вуз или самоучка?</button>
+    <button class="qq-btn" onclick="askQuick(this)">Какие языки учить первыми?</button>
+    <button class="qq-btn" onclick="askQuick(this)">Реально ли найти работу без опыта?</button>
+  </div>
+  <div class="ai-input-area">
+    <textarea class="ai-textarea" id="ai-input" placeholder="Напишите вопрос…" rows="1"></textarea>
+    <button class="ai-send" id="ai-send-btn" onclick="sendMsg()">↑</button>
+  </div>
+</div>
+<button id="ai-fab" onclick="openAI()">🤖</button>
+
+<script src="../js/parentsprogram/01-cursor-scroll-init.js"></script>
+<script src="../js/parentsprogram/02-roadmap-and-charts.js"></script>
+<script src="../js/parentsprogram/03-universities.js"></script>
+<script src="../js/parentsprogram/04-questions-and-testimonials.js"></script>
+<script src="../js/parentsprogram/05-daily-life.js"></script>
+<script src="../js/parentsprogram/06-specs-and-ai-panel.js"></script>
+<script src="../js/parentsprogram/07-calculator-and-mobile.js"></script>
+<script src="../js/parentsprogram/08-scroll-reveal-observers.js"></script>
+<script src="../js/parentsprogram/09-text-and-visual-effects.js"></script>
+<script src="../js/parentsprogram/10-compare-charts.js"></script>
+<script src="../js/parentsprogram/11-university-map.js"></script>
+
+<!-- UNIVERSITY MODAL -->
+<div id="uni-modal-overlay" onclick="closeUniModal(event)">
+  <div id="uni-modal">
+    <div id="uni-modal-banner">
+      <img id="uni-modal-img" src="" alt="">
+      <div id="uni-modal-banner-overlay"></div>
+      <div id="uni-modal-logo"></div>
+      <div id="uni-modal-rating"></div>
+    </div>
+    <div id="uni-modal-body">
+      <div id="uni-modal-name"></div>
+      <div id="uni-modal-city"></div>
+      <div id="uni-modal-prog">
+        <div id="uni-modal-prog-label">Направление</div>
+        <div id="uni-modal-prog-val"></div>
+      </div>
+      <div id="uni-modal-stats">
+        <div class="ums-item">
+          <div class="ums-val" id="uni-modal-ege"></div>
+          <div class="ums-lbl">Мин. балл ЕГЭ</div>
+        </div>
+        <div class="ums-item">
+          <div class="ums-val" id="uni-modal-cost"></div>
+          <div class="ums-lbl">Стоимость / год</div>
+        </div>
+      </div>
+    </div>
+    <div id="uni-modal-footer">
+      <button id="uni-modal-cancel" onclick="closeUniModal()">Закрыть</button>
+      <button id="uni-modal-go" onclick="goToUni()">
+        Перейти на сайт
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

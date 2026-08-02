@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="MoonLiveDT">
+<meta name="description" content="Страница не найдена. Но не переживай — у нас тут целая космическая операция по её поиску.">
+<meta property="og:title" content="404 — Катастрофа галактического масштаба">
+<meta property="og:description" content="Страница потеряна в открытом космосе. Астронавт Алексей уже ищет.">
+<meta property="og:image" content="/images/preview-404.jpg">
+<meta property="og:type" content="website">
+<title>404 — КАТАСТРОФА ГАЛАКТИЧЕСКОГО МАСШТАБА</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/error.png">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="../css/404.css">
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<div id="vig"></div>
+<div id="scanlines"></div>
+<div id="cur"><div class="ring"></div><div class="dot"></div></div>
+<div id="hitflash"></div>
+<div id="wflash"></div>
+<div id="tw"></div>
+
+<!-- Emergency Broadcast -->
+<div id="emergency">
+  <div class="emerg-box">
+    <div class="emerg-title">⚠️ ВНИМАНИЕ ⚠️</div>
+    <div class="emerg-body" id="emerg-body">Экстренное сообщение!</div>
+    <button class="emerg-close" onclick="closeEmergency()">ПОНЯЛ. СПАСИБО. УЖАСНО.</button>
+  </div>
+</div>
+
+<!-- Debris -->
+<div class="deb" style="left:3%;animation-duration:22s;animation-delay:-5s;font-size:13px;">🔩</div>
+<div class="deb" style="left:13%;animation-duration:34s;animation-delay:-13s;font-size:10px;">⚙️</div>
+<div class="deb" style="left:84%;animation-duration:26s;animation-delay:-4s;font-size:15px;">🔧</div>
+<div class="deb" style="left:92%;animation-duration:19s;animation-delay:-9s;font-size:9px;">🔩</div>
+<div class="deb" style="left:62%;animation-duration:41s;animation-delay:-21s;font-size:11px;">💫</div>
+<div class="deb" style="left:47%;animation-duration:28s;animation-delay:-7s;font-size:8px;">✦</div>
+<div class="deb" style="left:75%;animation-duration:37s;animation-delay:-16s;font-size:10px;">🪨</div>
+
+<!-- UFO canvas (full-screen, drawn each frame) -->
+<canvas id="ufoc" style="position:fixed;inset:0;z-index:30;pointer-events:none;"></canvas>
+<!-- invisible click target, sized & moved by JS -->
+<div id="ufo-hit" style="position:fixed;z-index:31;cursor:pointer;border-radius:50%;" onclick="hitUfo()"></div>
+<div id="ufospeech"></div>
+
+<div id="app">
+
+  <!-- TOP BAR -->
+  <div id="topbar">
+    <div class="hpill"><div class="hdot"></div>МИС·КОНТРОЛЬ</div>
+
+    <div id="defcon-pill">
+      ПАНИКА
+      <div id="defcon-dots">
+        <div class="dd" id="dd1"></div>
+        <div class="dd" id="dd2"></div>
+        <div class="dd" id="dd3"></div>
+        <div class="dd" id="dd4"></div>
+        <div class="dd" id="dd5"></div>
+      </div>
+      <span id="defcon-lbl">МИНИМАЛЬНАЯ</span>
+    </div>
+
+    <div id="scanwrap">
+      <div class="slbl"><span>ИЗМЕРЕНИЕ <span id="dim-num">1</span> ИЗ ∞</span><span id="spct">0%</span></div>
+      <div class="sbar"><div class="sfill" id="sfill" style="width:0%"></div></div>
+    </div>
+
+    <div class="hpill"><div class="hdot g"></div><span>СИСТЕМЫ: ОК</span></div>
+    <div class="hpill" style="color:var(--red);">НЕТ ТОЛЬКО: <span style="color:var(--red);margin-left:4px;font-weight:700;">СТРАНИЦА</span></div>
+  </div>
+
+  <!-- MAIN -->
+  <div id="main">
+
+    <!-- LEFT: TERMINAL -->
+    <div id="terminal" class="panel">
+      <div class="ptitle"><div class="rd"></div>БОРТОВОЙ ЖУРНАЛ</div>
+      <div id="log-lines"></div>
+      <div class="cli-row">
+        <span class="clip">MC&gt;</span>
+        <span class="clit" id="clit"></span>
+        <div class="cliblk"></div>
+      </div>
+    </div>
+
+    <!-- CENTER: HERO -->
+    <div id="hero">
+      <div class="big404">404</div>
+
+      <div class="azone">
+        <div class="sig"></div><div class="sig"></div><div class="sig"></div>
+        <span class="astro float" id="astro" onclick="nextBubble()">👨‍🚀</span>
+      </div>
+
+      <div id="moodbar">
+        <span class="mood-lbl">МОРАЛЬНЫЙ ДУХ</span>
+        <div id="moodtrack"><div id="moodfill" style="background:var(--green)"></div></div>
+        <span id="moodemo">😐</span>
+      </div>
+
+      <div id="bubble"><span id="btext">Алло? Это Земля? Я немного заблудился... И ещё у меня кончается кофе ☕</span></div>
+      <div class="bhint">👆 НАЖМИ НА АСТРОНАВТА</div>
+      <div class="mtitle" style="margin-top:6px;">СТРАНИЦА ПОТЕРЯНА В ОТКРЫТОМ КОСМОСЕ</div>
+      <div class="msub">ОПЕРАЦИЯ «НАЙТИ И ВЕРНУТЬ» · СТАТУС: <span id="op-status" style="color:var(--gold)">АКТИВНА</span></div>
+    </div>
+
+    <!-- RIGHT: RADAR + ABSURD STATS -->
+    <div id="right-panel">
+
+      <div id="radarPanel" class="panel">
+        <div class="ptitle"><div class="rd"></div>РАДАР ПОИСКА</div>
+        <canvas id="rc"></canvas>
+        <div class="rdata">
+          <div class="rdiv"></div>
+          <div class="rst"><span class="rl">СЕКТОР</span><span class="rv y" id="rsec">Альфа-7</span></div>
+          <div class="rst"><span class="rl">СТРАНИЦ</span><span class="rv r">0 из 1 нужной</span></div>
+          <div class="rst"><span class="rl">НЛО</span><span class="rv p" id="rufo">1 шт 🛸 (дерзкое)</span></div>
+          <div class="rst"><span class="rl">СИГНАЛ</span><span class="rv g" id="rsig">42%</span></div>
+        </div>
+      </div>
+
+      <div id="statsPanel" class="panel">
+        <div class="ptitle"><div class="rd" style="animation:none;background:var(--gold);box-shadow:0 0 6px var(--gold)"></div>СТАТИСТИКА ТРАГЕДИИ</div>
+        <div style="display:flex;flex-direction:column;gap:3px;">
+          <div class="astat"><span class="astat-lbl">☕ Кофе выпито Алексеем</span><span class="astat-val" id="s-coffee">0</span></div>
+          <div class="astat"><span class="astat-lbl">🌌 Измерений проверено</span><span class="astat-val" id="s-dims">1</span></div>
+          <div class="astat"><span class="astat-lbl">😤 Раз сказали «ну и ладно»</span><span class="astat-val" id="s-shrug">0</span></div>
+          <div class="astat"><span class="astat-lbl">🛸 НЛО попало по вам</span><span class="astat-val" id="s-hits">0</span></div>
+          <div class="astat"><span class="astat-lbl">📡 Пустых сканирований</span><span class="astat-val" id="s-scans">0</span></div>
+          <div class="astat"><span class="astat-lbl">🕳️ Чёрных дыр обойдено</span><span class="astat-val" id="s-holes">0</span></div>
+          <div class="astat"><span class="astat-lbl">💸 Потрачено на спасателей</span><span class="astat-val" id="s-money">₽0</span></div>
+          <div class="astat"><span class="astat-lbl">🙄 Вероятность найти</span><span class="astat-val r" id="s-prob">94%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM CONTROLS -->
+  <div id="botbar">
+    <button class="bpri" onclick="goBack()">← ВЕРНУТЬСЯ НА БАЗУ</button>
+    <button class="bsec" onclick="location.href='/'">🏠 ГЛАВНАЯ</button>
+    <button class="bsec" onclick="launchRescue()">🚀 ПОСЛАТЬ СПАСАТЕЛЕЙ</button>
+    <button class="bred" onclick="fileComplaint()">📜 ЖАЛОБА ВО ВСЕЛЕННУЮ</button>
+    <div id="rtimer-wrap">СЛЕД. СКАНИРОВАНИЕ ЧЕРЕЗ <span id="rc2">30с</span></div>
+  </div>
+
+  <!-- NEWS TICKER -->
+  <div id="ticker-wrap">
+    <div class="ticker-badge">📡 СРОЧНО</div>
+    <div id="ticker-inner"></div>
+  </div>
+
+</div>
+
+<script src="../js/404.js"></script>
+</body>
+</html>

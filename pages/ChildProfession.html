@@ -1,0 +1,459 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="MoonLiveDT">
+<meta name="description" content="Стань создателем игр! Узнай путь легендарных разработчиков, изучи профессию и сыграй в мини-игру на PROFразвитие.">
+<meta property="og:title" content="Создатель игр — PROFразвитие">
+<meta property="og:description" content="Minecraft, Ведьмак, Tetris — узнай как это делается и попробуй сам. Путь от игрока к создателю.">
+<meta property="og:image" content="/images/preview-gamedev.jpg">
+<meta property="og:type" content="website">
+<title>Создатель игр — PROFразвитие</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/programming.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Unbounded:wght@400;700;900&family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="../css/childprofession.css">
+</head>
+<body>
+<div class="scan-sweep"></div>
+<div id="spb"></div>
+<div id="cur"><div id="cd"></div><div id="cr"></div><div id="cr2"></div></div>
+
+<div id="mmap">
+  <div class="mm" data-s="hero"    data-l="Начало"></div>
+  <div class="mm" data-s="create"  data-l="Что создают"></div>
+  <div class="mm" data-s="skills"  data-l="Навыки"></div>
+  <div class="mm" data-s="tools"   data-l="Движки"></div>
+  <div class="mm" data-s="legends" data-l="Легенды"></div>
+  <div class="mm" data-s="game"    data-l="Играй"></div>
+  <div class="mm" data-s="path"    data-l="Твой путь"></div>
+  <div class="mm" data-s="python"  data-l="Python"></div>
+</div>
+
+<nav>
+  <a href="/index.html" class="nav-logo">
+    <div class="nav-logo-mark">✦</div>
+    PROF<span>развитие</span>
+  </a>
+  <div class="nav-r">
+    <a href="/pages/404.html" class="nlnk">← Программирование</a>
+    <div class="nbadge"><div class="nbd"></div>ДЛЯ ДЕТЕЙ</div>
+  </div>
+  <button class="nav-ham" id="nav-ham" aria-label="Меню" onclick="toggleMobNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div id="mob-nav">
+  <a href="#sec-hero"    class="mob-nav-link" onclick="closeMobNav()"><span class="mob-nav-ic">🏠</span>Начало</a>
+  <a href="#sec-create"  class="mob-nav-link" onclick="closeMobNav()"><span class="mob-nav-ic">🎮</span>Что создают</a>
+  <a href="#sec-skills"  class="mob-nav-link" onclick="closeMobNav()"><span class="mob-nav-ic">⚡</span>Навыки</a>
+  <a href="#sec-tools"   class="mob-nav-link" onclick="closeMobNav()"><span class="mob-nav-ic">🛠</span>Движки</a>
+  <a href="#sec-legends" class="mob-nav-link" onclick="closeMobNav()"><span class="mob-nav-ic">🏆</span>Легенды</a>
+  <a href="#sec-game"    class="mob-nav-link" onclick="closeMobNav()"><span class="mob-nav-ic">🚀</span>Играть</a>
+  <a href="#sec-path"    class="mob-nav-link" onclick="closeMobNav()"><span class="mob-nav-ic">📍</span>Твой путь</a>
+  <a href="#sec-python"  class="mob-nav-link" onclick="closeMobNav()"><span class="mob-nav-ic">🐍</span>Python</a>
+  <div class="mob-nav-divider"></div>
+  <a href="/index.html"  class="mob-nav-link" onclick="closeMobNav()"><span class="mob-nav-ic">🌌</span>На главную</a>
+  <div class="mob-nav-badge"><div class="nbd"></div>ДЛЯ ДЕТЕЙ</div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="sec-hero">
+  <canvas id="hcv"></canvas>
+
+  <!-- Floating pixel art deco elements -->
+  <div class="hero-floats" id="heroFloats"></div>
+
+  <div class="hero-l">
+    <div class="ptag">
+      <div class="ptag-dot"></div>
+      // ПРОФЕССИЯ РАЗБЛОКИРОВАНА
+    </div>
+    <h1 class="hero-title">
+      <span class="ht1">Создатель</span>
+      <span class="ht2">Игр</span>
+    </h1>
+    <p class="hero-desc">Ты можешь не просто играть — ты можешь создавать миры, в которых будут играть миллионы. Разработчик игр — один из самых творческих программистов.</p>
+    <div class="hero-btns">
+      <a href="#sec-game" class="btn s">🎮 Играть прямо сейчас</a>
+      <a href="#sec-path" class="btn o">📍 Как стать разработчиком</a>
+    </div>
+
+    <!-- Floating badge bottom-left of left col -->
+    <div class="hero-badge" style="position:relative;bottom:unset;left:unset;margin-top:32px;display:inline-flex;">
+      <div class="hbadge-pulse"></div>
+      <div class="hbadge-t">Можно начать в любом возрасте 🚀</div>
+    </div>
+  </div>
+
+  <div class="hero-r" style="position:relative;">
+    <!-- Achievement popup -->
+    <div class="hero-ach">
+      <span class="ach-icon">🏆</span>
+      <div>
+        <div class="ach-t">ДОСТИЖЕНИЕ</div>
+        <div class="ach-s">Самая продаваемая игра</div>
+      </div>
+    </div>
+
+    <div class="hsb">
+      <div class="hsb-orbit"></div>
+      <div class="hsb-orbit2"></div>
+
+      <div class="hsb-num"><span class="counter" data-target="180" data-suffix=" млрд $">0</span></div>
+      <div class="hsb-lbl">объём мирового рынка<br>видеоигр в 2024 году</div>
+      <div class="hsb-row">
+        <div class="hsb-m">
+          <div class="hsb-mn" style="color:var(--cyan)">
+            <span class="counter" data-target="3" data-suffix=" млрд+">0</span>
+          </div>
+          <div class="hsb-ml">игроков в мире</div>
+        </div>
+        <div class="hsb-m">
+          <div class="hsb-mn" style="color:var(--neon3)">
+            <span class="counter" data-target="10" data-suffix=" лет">0</span>
+          </div>
+          <div class="hsb-ml">— возраст старта</div>
+        </div>
+        <div class="hsb-m">
+          <div class="hsb-mn" style="color:var(--pink)">
+            <span class="counter" data-target="1" data-suffix=" чел.">0</span>
+          </div>
+          <div class="hsb-ml">создал Minecraft</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dv"></div>
+
+<!-- WHAT GAMES -->
+<div id="sec-create" class="sec">
+  <div class="w">
+    <div class="ey sec-enter">ИГРОВЫЕ МИРЫ</div>
+    <div class="two-col sec-enter" style="margin-bottom:0;">
+      <h2 class="sh">Что создают<br>разработчики игр</h2>
+      <p class="ss">От простых казуалок до огромных онлайн-вселенных — всё это сделали люди с идеями и кодом.</p>
+    </div>
+    <div class="bento">
+      <div class="bc s4" style="transition-delay:.05s">
+        <div class="bci" data-game-img="games.minecraft" style="background:linear-gradient(135deg,#0d2a0d,#1a3d1a)">
+          <div class="bci-in"><div class="gt">SANDBOX</div></div>
+        </div>
+        <div class="bcb"><div class="bcn">Minecraft</div><div class="bcf">Создан одним человеком — Нотчем. <span class="num-hl">238 млн</span> копий — самая продаваемая игра в истории.</div></div>
+      </div>
+      <div class="bc s5" style="transition-delay:.1s">
+        <div class="bci" data-game-img="games.witcher" style="background:linear-gradient(135deg,#1a1040,#2d1b6b)">
+          <div class="bci-in"><div class="gt">RPG</div></div>
+        </div>
+        <div class="bcb"><div class="bcn">Ведьмак 3</div><div class="bcf">Польская студия из 240 человек создала игру с <span class="num-hl">250+</span> наградами «Игры года».</div></div>
+      </div>
+      <div class="bc s3" style="background:linear-gradient(135deg,#0d2030,#0d1a40);transition-delay:.15s">
+        <div class="bcs">
+          <div><div class="big-n" style="color:var(--cyan)">500 млн</div><div class="slbl">игроков у Among Us — игра команды из <strong style="color:var(--text)">3 человек</strong></div></div>
+          <div style="font-family:'Press Start 2P',monospace;font-size:7px;color:var(--muted2);letter-spacing:1px;margin-top:20px;">ИНДИ ИГРА</div>
+        </div>
+      </div>
+      <div class="bc s3" style="transition-delay:.2s">
+        <div class="ph sq" data-img="games.gameScreenshot" style="border-radius:0;border:none;">
+          <div class="ph-in"><span>📸</span><span>СКРИНШОТ ИГРЫ</span></div>
+        </div>
+      </div>
+      <div class="bc s5" style="background:var(--bg3);transition-delay:.25s">
+        <div class="bcq">
+          <blockquote>«Я просто делал игру, в которую сам хотел играть»</blockquote>
+          <div class="qat">— Маркус «Нотч» Перссон,<br>создатель Minecraft</div>
+        </div>
+      </div>
+      <div class="bc s4" style="transition-delay:.3s">
+        <div class="bci" data-game-img="games.Bendy" style="background:linear-gradient(135deg,#1a0d20,#2d1040)">
+          <div class="bci-in"><div class="gt">ИНДИ ХОРРОР</div></div>
+        </div>
+        <div class="bcb"><div class="bcn">Bendy and the Ink Machine</div><div class="bcf">Инди-хоррор от небольшой студии, покоривший <span class="num-hl">миллионы</span> игроков. Доказал: идея важнее бюджета.</div></div>
+      </div>
+      <div class="bc s4" style="transition-delay:.35s">
+        <div class="bci" data-game-img="games.clashofclans" style="background:linear-gradient(135deg,#1a1a10,#2d2d0d)">
+          <div class="bci-in"><div class="gt">МОБИЛЬНАЯ</div></div>
+        </div>
+        <div class="bcb"><div class="bcn">Clash of Clans</div><div class="bcf"><span class="num-hl">7 млрд $</span> выручки. 500+ человек в команде финской Supercell.</div></div>
+      </div>
+      <div class="bc s4" style="transition-delay:.4s">
+        <div class="bci" data-game-img="games.cs" style="background:linear-gradient(135deg,#0d2020,#0a3030)">
+          <div class="bci-in"><div class="gt">ШУТЕР</div></div>
+        </div>
+        <div class="bcb"><div class="bcn">CS / Valorant</div><div class="bcf">Профессиональные игроки зарабатывают <span class="num-hl">миллионы $</span> на турнирах.</div></div>
+      </div>
+      <div class="bc s4" style="background:rgba(0,255,136,.05);border-color:var(--border2)!important;transition-delay:.45s">
+        <div class="bcs">
+          <div><div class="big-n" style="color:var(--neon)">+34%</div><div class="slbl">рост рынка игр за последние 3 года</div></div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-top:20px;">Игры — самый быстрорастущий сегмент цифровых развлечений</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="dv"></div>
+
+<!-- SKILLS -->
+<div id="sec-skills" class="sec">
+  <div class="w">
+    <div class="ey sec-enter">ПРОКАЧКА ПЕРСОНАЖА</div>
+    <div class="two-col sec-enter" style="margin-bottom:0;">
+      <h2 class="sh">Что нужно<br>уметь и знать</h2>
+      <p class="ss">Разработчик игр — немного программист, немного математик, немного художник. Нет ни одного скучного навыка.</p>
+    </div>
+  </div>
+  <div class="skgrid">
+    <div class="w" style="padding:0;">
+      <div class="sk-row">
+        <div class="sk-col">
+          <div class="sk-num">01</div>
+          <div class="sk-t">Программирование</div>
+          <div class="sk-d">Основа всего. Ты пишешь код, который управляет физикой мира, поведением врагов, интерфейсом и звуком. Самые популярные языки — C# (Unity) и C++ (Unreal).</div>
+          <div class="chips"><span class="chip g">C#</span><span class="chip c">C++</span><span class="chip p">Python</span><span class="chip g">Алгоритмы</span></div>
+        </div>
+        <div class="sk-col">
+          <div class="sk-num">02</div>
+          <div class="sk-t">Математика и физика</div>
+          <div class="sk-d">Гравитация, траектории, коллизии — всё это формулы. Линейная алгебра нужна для движения в 3D. Не пугайся — в движке многое уже реализовано за тебя.</div>
+          <div class="chips"><span class="chip c">Векторы</span><span class="chip o">Физика</span><span class="chip c">Геометрия</span><span class="chip p">Алгебра</span></div>
+        </div>
+      </div>
+      <div class="sk-row">
+        <div class="sk-col">
+          <div class="sk-num">03</div>
+          <div class="sk-t">Визуальное мышление</div>
+          <div class="sk-d">Не обязательно рисовать самому — но нужно понимать цвет, свет, анимацию и интерфейс. Разработчик игр постоянно работает с художниками и дизайнерами.</div>
+          <div class="chips"><span class="chip pk">UI/UX</span><span class="chip p">Анимация</span><span class="chip c">2D / 3D</span><span class="chip gld">Шейдеры</span></div>
+        </div>
+        <div class="sk-col">
+          <div class="sk-num">04</div>
+          <div class="sk-t">Геймдизайн</div>
+          <div class="sk-d">Почему игра интересна? Как устроены уровни? Какой баланс сложности? Это психология и логика одновременно. Хороший разработчик всегда думает как игрок.</div>
+          <div class="chips"><span class="chip g">Механики</span><span class="chip o">Баланс</span><span class="chip gld">Уровни</span><span class="chip pk">Нарратив</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="dv"></div>
+
+<!-- TOOLS -->
+<div id="sec-tools" class="sec">
+  <div class="w">
+    <div class="ey sec-enter">ОРУЖЕЙНАЯ</div>
+    <div class="two-col sec-enter">
+      <h2 class="sh">Движки —<br>инструменты создателей</h2>
+      <p class="ss">Движок — это специальная программа для создания игр. Как Photoshop для художника, только для разработчика игр.</p>
+    </div>
+    <div class="tscroll" id="tscroll"></div>
+
+    <!-- Engine showcase banner -->
+    <div id="engine-showcase" style="margin-top:32px;display:none;">
+      <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:stretch;">
+
+        <!-- main engine image — big, cover -->
+        <div class="eng-img-wrap" id="eng-main">
+          <div class="eng-img-inner" id="eng-main-inner"></div>
+          <div class="eng-img-overlay">
+            <div class="eng-label">ДВИЖОК В ДЕЛЕ</div>
+            <div class="eng-caption">Так выглядит рабочая среда разработчика игр</div>
+          </div>
+        </div>
+
+        <!-- dev process — right column -->
+        <div class="eng-img-wrap" id="eng-side">
+          <div class="eng-img-inner" id="eng-side-inner"></div>
+          <div class="eng-img-overlay eng-img-overlay--sm">
+            <div class="eng-label">ПРОЦЕСС</div>
+            <div class="eng-caption">За кулисами разработки</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Fallback: two plain ph slots shown only when no images -->
+    <div id="engine-fallback" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;">
+      <div class="ph wide"><div class="ph-in"><span>📸</span><span>СКРИНШОТ UNITY / GODOT</span></div></div>
+      <div class="ph wide"><div class="ph-in"><span>📸</span><span>ПРОЦЕСС РАЗРАБОТКИ</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="dv"></div>
+
+<!-- LEGENDS -->
+<div id="sec-legends" class="sec" style="padding-bottom:0;">
+  <div class="w" style="padding-bottom:48px;">
+    <div class="ey sec-enter">ЗАЛА СЛАВЫ</div>
+    <div class="two-col sec-enter">
+      <h2 class="sh">Они начинали<br>так же как ты</h2>
+      <p class="ss">Код, идея, упорство — вот всё что им потребовалось. Их игры знает весь мир.</p>
+    </div>
+  </div>
+  <div class="leg-list" id="leglist"></div>
+</div>
+
+<div class="dv"></div>
+
+<!-- GAME -->
+<div id="sec-game" class="game-sec">
+  <div class="game-hd">
+    <div>
+      <div style="font-family:'Press Start 2P',monospace;font-size:8px;color:var(--neon);letter-spacing:2px;margin-bottom:10px;text-shadow:0 0 8px var(--neon);">// ЖИВАЯ ДЕМО</div>
+      <h2 style="font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(24px,4vw,48px);letter-spacing:-1.5px;line-height:1.05;">Попробуй прямо сейчас</h2>
+    </div>
+    <div class="gm-hint">Это настоящая игра — исследуй галактику профессий и открывай новые миры.</div>
+  </div>
+  <div class="gm-wrap">
+    <div class="gm-ov" id="gmov" onclick="startGame()">
+      <!-- Nebula blobs -->
+      <div class="gm-nb" style="width:500px;height:500px;left:-100px;top:-100px;background:radial-gradient(circle,rgba(124,58,237,.07),transparent 70%);animation-duration:9s;"></div>
+      <div class="gm-nb" style="width:400px;height:400px;right:-80px;bottom:10%;background:radial-gradient(circle,rgba(0,255,136,.05),transparent 70%);animation-duration:11s;animation-delay:-4s;"></div>
+      <div class="gm-nb" style="width:300px;height:300px;left:30%;bottom:-60px;background:radial-gradient(circle,rgba(0,200,255,.05),transparent 70%);animation-duration:8s;animation-delay:-2s;"></div>
+      <div class="gm-ov-in">
+        <div class="gm-ring">
+          <span class="gm-icon">🚀</span>
+        </div>
+        <div class="gm-ttl">Запустить игру</div>
+        <div class="gm-sub">Галактика профессий — исследуй все миры</div>
+        <div class="gm-launch">▶ &nbsp;СТАРТ</div>
+      </div>
+    </div>
+    <iframe id="gmfr" src="" title="Галактика профессий"></iframe>
+  </div>
+</div>
+
+<div class="dv"></div>
+
+<!-- ROADMAP -->
+<div id="sec-path" class="sec">
+  <div class="w">
+    <div class="ey sec-enter">УРОВНИ ПРОКАЧКИ</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;">
+      <div>
+        <h2 class="sh sec-enter" style="margin-bottom:16px;">Твой путь<br>от игрока<br>к создателю</h2>
+        <p class="ss sec-enter" style="margin-bottom:32px;">У каждого своя скорость. Кто-то проходит все уровни за год, кто-то за три — главное начать.</p>
+        <div class="ph med" data-img="workingPhoto"><div class="ph-in"><span>📸</span><span>ФОТО ЗА РАБОТОЙ</span></div></div>
+        <div class="ph-duo" style="margin-top:16px;">
+          <div class="ph-duo-item ph-duo-left ph sq" data-img="firstProject"><div class="ph-in"><span>📸</span><span>ПЕРВЫЙ ПРОЕКТ</span></div></div>
+          <div class="ph-duo-item ph-duo-right ph sq" data-img="gameJam"><div class="ph-in"><span>📸</span><span>GAME JAM</span></div></div>
+        </div>
+      </div>
+      <div class="road" id="road"></div>
+    </div>
+  </div>
+</div>
+
+<div class="dv"></div>
+
+<!-- PYTHON -->
+<div id="sec-python" class="pysec">
+  <div class="w">
+    <div class="ey sec-enter">СЛЕДУЮЩИЙ ШАГ</div>
+    <div class="py-hero">
+      <div class="py-cnt" style="position:relative;">
+        <div class="py-big">PY</div>
+        <h2 class="py-h">Python —<br>твой первый<br>язык кода</h2>
+        <p class="py-s">Самый популярный язык в мире. С него начинают 7 из 10 разработчиков. И он действительно прост.</p>
+        <div class="hero-btns">
+          <a href="https://stepik.org" target="_blank" class="btn s">🐍 Начать на Stepik</a>
+          <a href="https://practicum.yandex.ru" target="_blank" class="btn o">Яндекс.Практикум</a>
+        </div>
+      </div>
+      <div class="py-facts">
+        <div class="pyf"><div class="pyf-i">🏆</div><div class="pyf-t"><strong>#1 язык в мире</strong> по индексу TIOBE уже 4 года подряд. Его знают больше <span class="num-hl">10 миллионов</span> разработчиков.</div></div>
+        <div class="pyf"><div class="pyf-i">🎮</div><div class="pyf-t"><strong>Pygame позволяет</strong> создать первую 2D-игру буквально за один вечер. Snake, Tetris, платформер — всё реально.</div></div>
+        <div class="pyf"><div class="pyf-i">🤖</div><div class="pyf-t"><strong>ChatGPT и нейросети</strong> написаны на Python. Хочешь разрабатывать ИИ — это твой язык.</div></div>
+        <div class="pyf"><div class="pyf-i">📚</div><div class="pyf-t"><strong>Тысячи бесплатных курсов</strong> — Stepik, Яндекс.Практикум, CS50 Harvard. Начать можно прямо сегодня.</div></div>
+      </div>
+    </div>
+
+    <div class="ey sec-enter">ПОЧЕМУ PYTHON</div>
+    <div class="pw-grid">
+      <div class="pw" style="background:rgba(0,255,136,.04);border:1px solid rgba(0,255,136,.1);">
+        <div class="pw-n">01</div>
+        <div class="pw-t">Читается как текст</div>
+        <div class="pw-d">Код на Python похож на обычный английский. Чтобы напечатать «привет» — просто пиши <span style="color:var(--neon);font-family:monospace;font-size:12px;">print("Привет")</span>. Никаких лишних символов.</div>
+      </div>
+      <div class="pw" style="background:rgba(124,58,237,.04);border:1px solid rgba(124,58,237,.12);">
+        <div class="pw-n" style="color:rgba(124,58,237,.15);">02</div>
+        <div class="pw-t">Результат сразу</div>
+        <div class="pw-d">Написал строку кода — запустил — увидел результат. Не нужно ждать компиляции. Мгновенная обратная связь держит интерес и позволяет учиться быстро.</div>
+      </div>
+      <div class="pw" style="background:rgba(0,229,255,.04);border:1px solid rgba(0,229,255,.1);">
+        <div class="pw-n" style="color:rgba(0,229,255,.15);">03</div>
+        <div class="pw-t">Применяется везде</div>
+        <div class="pw-d">Игры, сайты, нейросети, роботы, автоматизация — Python везде. Выучив его однажды, ты открываешь дверь в десятки разных профессий.</div>
+      </div>
+    </div>
+
+    <div class="ey sec-enter" style="margin-top:56px;margin-bottom:14px;">КАК ВЫГЛЯДИТ КОД</div>
+    <div class="pe-grid">
+      <div class="pe">
+        <div class="pe-hd"><div class="pe-dots"><div class="pe-dot" style="background:#ff5f56"></div><div class="pe-dot" style="background:#febc2e"></div><div class="pe-dot" style="background:#28c840"></div></div><div class="pe-lbl">hello.py</div></div>
+        <div class="pe-code"><span class="cm"># Твоя первая программа</span><br><span class="fn">print</span>(<span class="st">"Привет, мир!"</span>)<br><br><span class="cm"># Спросить имя</span><br>name = <span class="fn">input</span>(<span class="st">"Как тебя зовут? "</span>)<br><span class="fn">print</span>(<span class="st">"Привет, "</span> + name + <span class="st">"!"</span>)</div>
+        <div class="pe-desc">3 строки кода — и программа уже разговаривает с пользователем.</div>
+      </div>
+      <div class="pe" style="transition-delay:.1s">
+        <div class="pe-hd"><div class="pe-dots"><div class="pe-dot" style="background:#ff5f56"></div><div class="pe-dot" style="background:#febc2e"></div><div class="pe-dot" style="background:#28c840"></div></div><div class="pe-lbl">game.py</div></div>
+        <div class="pe-code"><span class="cm"># Текстовая RPG</span><br>hp = <span class="st">100</span><br><span class="fn">print</span>(<span class="st">"Ты входишь в лес..."</span>)<br><br><span class="kw">while</span> hp > <span class="st">0</span>:<br>&nbsp;&nbsp;action = <span class="fn">input</span>(<span class="st">"Что делаешь? "</span>)<br>&nbsp;&nbsp;<span class="kw">if</span> action == <span class="st">"бежать"</span>:<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="st">"Ты убежал!"</span>)<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">break</span></div>
+        <div class="pe-desc">Первая текстовая RPG — 10 строк кода. Добавь комнаты и врагов — и это настоящая игра.</div>
+      </div>
+      <div class="pe" style="transition-delay:.2s">
+        <div class="pe-hd"><div class="pe-dots"><div class="pe-dot" style="background:#ff5f56"></div><div class="pe-dot" style="background:#febc2e"></div><div class="pe-dot" style="background:#28c840"></div></div><div class="pe-lbl">pygame_ball.py</div></div>
+        <div class="pe-code"><span class="kw">import</span> pygame<br>pygame.<span class="fn">init</span>()<br>screen = pygame.<span class="fn">display.set_mode</span>((<span class="st">600</span>, <span class="st">400</span>))<br><br><span class="cm"># Шарик двигается по экрану</span><br>x, speed = <span class="st">300</span>, <span class="st">3</span><br><span class="kw">while</span> <span class="st">True</span>:<br>&nbsp;&nbsp;x += speed<br>&nbsp;&nbsp;pygame.<span class="fn">draw.circle</span>(screen, GREEN, (x,<span class="st">200</span>), <span class="st">20</span>)</div>
+        <div class="pe-desc">Pygame — первый шарик на экране через 10 минут после установки Python.</div>
+      </div>
+      <div class="pe" style="transition-delay:.3s">
+        <div class="pe-hd"><div class="pe-dots"><div class="pe-dot" style="background:#ff5f56"></div><div class="pe-dot" style="background:#febc2e"></div><div class="pe-dot" style="background:#28c840"></div></div><div class="pe-lbl">enemy.py</div></div>
+        <div class="pe-code"><span class="kw">import</span> random<br><br><span class="cm"># Простой ИИ врага</span><br><span class="kw">class</span> <span class="fn">Enemy</span>:<br>&nbsp;&nbsp;<span class="kw">def</span> <span class="fn">__init__</span>(self):<br>&nbsp;&nbsp;&nbsp;&nbsp;self.hp = <span class="st">50</span><br>&nbsp;&nbsp;<span class="kw">def</span> <span class="fn">attack</span>(self):<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> random.<span class="fn">randint</span>(<span class="st">5</span>, <span class="st">15</span>)</div>
+        <div class="pe-desc">Класс врага с ИИ — основа любой RPG. Добавь разные типы — и у тебя уже система боя.</div>
+      </div>
+    </div>
+
+    <div id="py-video-wrap" style="margin-top:44px;display:none;">
+      <div style="position:relative;border-radius:var(--r2);overflow:hidden;border:1px solid var(--border);background:var(--bg3);">
+        <video id="py-video" controls style="width:100%;display:block;max-height:520px;background:#000;">
+          <source id="py-video-src" src="" type="video/mp4">
+        </video>
+      </div>
+      <div style="margin-top:12px;display:flex;align-items:flex-start;gap:10px;padding:14px 18px;background:rgba(0,229,255,.04);border:1px solid rgba(0,229,255,.1);border-radius:10px;">
+        <span style="font-size:18px;flex-shrink:0;">📹</span>
+        <div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            Видеоурок предоставлен сайтом <a href="https://itproger.com/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;font-weight:600;">ITPROger.com</a> — бесплатные курсы программирования на русском языке.
+            Все права на видеоматериал принадлежат авторам курса.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ey sec-enter" style="margin-top:56px;margin-bottom:14px;">ПУТЬ ОБУЧЕНИЯ</div>
+    <div class="py-path" id="pypath"></div>
+
+    <div class="py-cta">
+      <div>
+        <h3>Готов написать первый код?</h3>
+        <p>Stepik, Яндекс.Практикум, CS50 Harvard — всё бесплатно и на русском. Первый урок займёт 20 минут. Через месяц у тебя будет своя первая игра.</p>
+      </div>
+      <div class="cta-btns">
+        <a href="https://stepik.org" target="_blank" class="btn s">Stepik — бесплатно</a>
+        <a href="https://practicum.yandex.ru" target="_blank" class="btn o">Яндекс.Практикум</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/childprofession.js"></script>
+</body>
+</html>

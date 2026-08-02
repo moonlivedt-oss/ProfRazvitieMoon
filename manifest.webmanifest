@@ -1,0 +1,19 @@
+{
+  "name": "PROFразвитие — Открой свой путь",
+  "short_name": "PROFразвитие",
+  "description": "Интерактивная платформа о профессиях для детей и родителей: галактика профессий, игры, карьерная карта и AI-советник.",
+  "lang": "ru",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#010205",
+  "theme_color": "#010205",
+  "icons": [
+    {
+      "src": "/images/favicon/home-button.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}

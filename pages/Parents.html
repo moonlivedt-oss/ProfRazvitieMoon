@@ -1,0 +1,336 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="MoonLiveDT">
+<meta name="description" content="PROFразвитие для родителей — обзор профессий, советы по выбору пути для ребёнка и истории других семей.">
+<meta property="og:title" content="PROFразвитие — Для родителей">
+<meta property="og:description" content="Помогите ребёнку выбрать профессию. Советы, обзоры и мнения других родителей.">
+<meta property="og:image" content="/images/raznoe/i.jpg">
+<meta property="og:type" content="website">
+<title>PROFразвитие — Для родителей</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/graduation.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="../css/parents.css">
+</head>
+<body>
+
+<div class="noise"></div>
+<div id="spb"></div>
+<div id="cur"><div id="cur-dot"></div><div id="cur-ring"></div></div>
+
+<!-- AI overlay -->
+<div class="ai-overlay" id="ai-overlay" onclick="closeAI()"></div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="/index.html" class="nav-logo">
+    <div class="nav-logo-mark">✦</div>
+    PROF<span>развитие</span>
+  </a>
+
+  <div class="nav-search">
+    <input type="text" id="srch" placeholder="Найти профессию..." autocomplete="off">
+    <div class="nav-search-ic">⌕</div>
+    <div class="sdrop" id="sdrop"></div>
+  </div>
+
+  <div class="nav-r">
+    <a href="/index.html" class="nav-link">← Главная</a>
+    <button class="ai-btn" onclick="openAI()">
+      <div class="ai-dot"></div>
+      AI-советник
+    </button>
+  </div>
+
+  <!-- save counter (mobile) -->
+  <button class="nav-save-btn" id="nav-save-btn" onclick="toggleSavedDrawer()" title="Сохранённые">
+    🔖<span class="save-badge" id="nav-save-badge"></span>
+  </button>
+
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile overlay + slide menu -->
+<div class="mob-overlay" id="mob-overlay"></div>
+<div class="mob-menu" id="mob-menu">
+  <a href="/index.html" class="mob-link">← Главная</a>
+  <a href="#professions" class="mob-link">📋 Профессии</a>
+  <a href="#overview" class="mob-link">📊 Обзор рынка</a>
+  <a href="#how" class="mob-link">⚙️ Как работает</a>
+  <a href="#faq" class="mob-link">❓ Частые вопросы</a>
+  <div class="mob-divider"></div>
+  <button class="mob-ai-btn" onclick="openAI();closeMobMenu()">
+    <div class="ai-dot"></div> AI-советник
+  </button>
+  <a href="#professions" class="mob-link accent" onclick="closeMobMenu()">🚀 Начать подбор</a>
+</div>
+
+<!-- Saved professions drawer -->
+<div class="saved-drawer" id="saved-drawer">
+  <div class="sd-handle"></div>
+  <div class="sd-title">Сохранённые профессии</div>
+  <div class="sd-list" id="sd-list"></div>
+</div>
+
+<!-- ══ HERO ══ -->
+<section style="position:relative;z-index:10;background:var(--bg);">
+  <div class="hero">
+    <div class="hero-l">
+      <div class="hero-eyebrow">👨‍👩‍👧 Для родителей</div>
+      <h1 class="hero-title">
+        Помогите ребёнку<br>найти <em>свой путь</em>
+      </h1>
+      <p class="hero-sub">
+        Всё что нужно знать о профессии — ясно, наглядно и по делу. Рынок труда, учебные заведения, дорожная карта. AI-советник ответит на любой вопрос.
+      </p>
+      <div class="hero-actions">
+        <a href="#professions" class="btn-primary">Смотреть профессии →</a>
+        <button class="btn-outline" onclick="openAI()">🤖 Задать вопрос AI</button>
+      </div>
+    </div>
+
+    <div class="hero-r">
+      <div class="hero-visual">
+        <!-- Single large hero photo -->
+        <div class="hero-single-photo">
+          <div class="photo-slot">
+            <img src="/images/raznoe/i.jpg" alt="Ребёнок изучает профессии" loading="lazy">
+          </div>
+        </div>
+
+        <!-- Search card (kept) -->
+        <div class="search-card">
+          <div class="sc-label">Быстрый поиск</div>
+          <div class="sc-input-wrap">
+            <input class="sc-input" id="hero-srch" placeholder="Например: программирование, медицина…">
+            <button class="sc-go">→</button>
+          </div>
+          <div class="sc-filters">
+            <div class="sc-filter active" data-f="all">Все</div>
+            <div class="sc-filter" data-f="tech">Технологии</div>
+            <div class="sc-filter" data-f="creative">Творческие</div>
+            <div class="sc-filter" data-f="social">Социальные</div>
+          </div>
+          <div class="sc-quick" id="sc-quick-list">
+            <!-- filled by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ METRICS ══ -->
+<div class="metrics">
+  <div class="metrics-inner">
+    <div class="metric">
+      <div class="metric-num"><span id="m1">0</span></div>
+      <div class="metric-label">сфер профессий на платформе</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num"><span id="m2">0</span>%</div>
+      <div class="metric-label">данных обновлено в 2024–25 г.</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num"><span id="m3">0</span>+</div>
+      <div class="metric-label">учебных заведений в базе</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num"><span id="m4">0</span></div>
+      <div class="metric-label">шагов в дорожной карте</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PROFESSIONS ══ -->
+<div class="section" id="professions">
+  <div class="section-eyebrow">Профессии</div>
+  <h2 class="section-title">8 сфер будущего</h2>
+  <p class="section-sub">Каждая карточка — вход в полный профиль профессии с данными, картой развития и советами.</p>
+  <div class="prof-grid" id="prof-grid"></div>
+</div>
+
+<!-- ══ HOW IT WORKS ══ -->
+<div style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+<div class="section" id="how">
+  <div class="section-eyebrow">Как работает</div>
+  <h2 class="section-title">Три шага к осознанному выбору</h2>
+  <p class="section-sub">Без лишнего — только то, что нужно родителю для принятия решения.</p>
+  <div class="steps" id="steps">
+    <div class="step">
+      <div class="step-num-wrap"><div class="step-num">1</div></div>
+      <h3 class="step-title">Найдите профессию</h3>
+      <p class="step-desc">Поиск по названию, навыкам или интересам ребёнка. Или задайте вопрос AI-советнику — он подберёт подходящие варианты сам.</p>
+    </div>
+    <div class="step">
+      <div class="step-num-wrap"><div class="step-num">2</div></div>
+      <h3 class="step-title">Изучите данные</h3>
+      <p class="step-desc">Рынок труда, зарплатная вилка, учебные заведения с фильтром по городу. Интерактивная дорожная карта от школы до первой работы.</p>
+    </div>
+    <div class="step">
+      <div class="step-num-wrap"><div class="step-num">3</div></div>
+      <h3 class="step-title">Поговорите с ребёнком</h3>
+      <p class="step-desc">Раздел «Вопросы ребёнку» — готовые подсказки для домашнего разговора. Как понять настоящий интерес, а не сиюминутное увлечение.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ MARKET OVERVIEW ══ -->
+<div class="market-overview" id="overview">
+  <div class="section-eyebrow">Рынок будущего</div>
+  <h2 class="section-title">Почему важно думать о профессии сегодня</h2>
+  <p class="section-sub">За последние 5 лет рынок труда изменился больше, чем за предыдущие 20. Новые профессии появляются быстрее, чем старые исчезают.</p>
+
+  <div class="mo-grid">
+    <div class="mo-text">
+      <h3>IT-сфера растёт быстрее всех</h3>
+      <p>В 2025 году в России открыто <strong>более 300 тысяч вакансий</strong> в технологиях. Дефицит кадров достигает <strong>500 тысяч человек</strong>. Средние зарплаты Middle-специалистов превышают 200 тысяч рублей.</p>
+      <p>Но это не значит, что «надо идти в IT». Многие творческие и социальные профессии трансформируются — врач-диагност с ИИ, дизайнер образовательных продуктов, менеджер по киберспорту.</p>
+
+      <div class="mo-highlights">
+        <div class="mo-high-item">
+          <div class="mo-high-val">+34%</div>
+          <div class="mo-high-lbl">Рост IT-вакансий за 2 года</div>
+        </div>
+        <div class="mo-high-item">
+          <div class="mo-high-val">8</div>
+          <div class="mo-high-lbl">Сфер с растущим спросом</div>
+        </div>
+        <div class="mo-high-item">
+          <div class="mo-high-val">2–5</div>
+          <div class="mo-high-lbl">Лет от обучения до оффера</div>
+        </div>
+        <div class="mo-high-item">
+          <div class="mo-high-val">65%</div>
+          <div class="mo-high-lbl">Подростков ещё не выбрали</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mo-chart" id="mo-chart">
+      <div class="mo-chart-title">Рост зарплат по сферам</div>
+      <div class="mo-chart-sub">Изменение средней зарплаты 2020 → 2025, Россия</div>
+      <div id="mo-bars"></div>
+    </div>
+  </div>
+
+  <!-- Growing sectors cards -->
+  <div class="sector-cards" id="sector-cards"></div>
+</div>
+
+<!-- ══ EXPERTS SECTION ══ -->
+<div style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+<div class="section">
+  <div class="section-eyebrow">Мнения профессионалов</div>
+  <h2 class="section-title">Эксперты о выборе профессии</h2>
+  <p class="section-sub">Люди, которые каждый день работают с подростками и рынком труда.</p>
+  <div class="experts-wrap">
+    <div class="experts-grid" id="experts-grid"></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ FAQ SECTION ══ -->
+<div class="section" id="faq">
+  <div class="section-eyebrow">Частые вопросы</div>
+  <h2 class="section-title">Что волнует большинство родителей</h2>
+  <p class="section-sub">Ответы на самые частые вопросы — от выбора ВУЗа до того, как понять истинный интерес ребёнка.</p>
+  <div class="faq-wrap" id="faq-list"></div>
+</div>
+
+<!-- ══ COMPARISON TEASER ══ -->
+<div class="compare-band">
+  <div class="compare-inner">
+    <div>
+      <h2 class="compare-title">Сравните профессии<br><em>рядом</em></h2>
+      <p class="compare-sub">Выберите 2–3 профессии и сравните их по спросу, зарплате, порогу входа и времени обучения. Наглядно, без таблиц.</p>
+      <a href="#professions" class="cta-btn-p" style="display:inline-flex;">Выбрать профессии →</a>
+    </div>
+    <div class="compare-r">
+      <div class="compare-item"><div class="ci-icon">📈</div><div class="ci-text"><div class="ci-title">Спрос на рынке</div><div class="ci-desc">Как изменился за 5 лет и что будет дальше</div></div></div>
+      <div class="compare-item"><div class="ci-icon">💰</div><div class="ci-text"><div class="ci-title">Зарплатная вилка</div><div class="ci-desc">Junior → Senior по регионам России</div></div></div>
+      <div class="compare-item"><div class="ci-icon">🎓</div><div class="ci-text"><div class="ci-title">Порог входа</div><div class="ci-desc">ЕГЭ, навыки, срок обучения</div></div></div>
+      <div class="compare-item"><div class="ci-icon">⏱</div><div class="ci-text"><div class="ci-title">До первой работы</div><div class="ci-desc">Реальные сроки от школы до оффера</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TESTIMONIALS ══ -->
+<div class="section">
+  <div class="section-eyebrow">Истории родителей</div>
+  <h2 class="section-title">Те, кто уже прошёл этот путь</h2>
+  <div class="testi-grid" id="testi-grid"></div>
+</div>
+
+<!-- ══ CTA ══ -->
+<div class="cta">
+  <div class="cta-inner">
+    <h2 class="cta-title">Начните с <em>одного вопроса</em></h2>
+    <p class="cta-sub">AI-советник уже готов. Спросите что угодно — он ответит честно.</p>
+    <div class="cta-btns">
+      <button class="cta-btn-p" onclick="openAI()">🤖 Открыть AI-советника</button>
+      <a href="#professions" class="cta-btn-s">📋 Смотреть профессии</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <a href="/index.html" class="footer-logo">PROF<em>развитие</em></a>
+  <div class="footer-links">
+    <a href="/index.html" class="footer-link">Главная</a>
+    <a href="#professions" class="footer-link">Профессии</a>
+    <a href="#how" class="footer-link">Как работает</a>
+  </div>
+  <div class="footer-copy">© 2026 PROFразвитие</div>
+</footer>
+
+<!-- ══ AI PANEL ══ -->
+<div class="ai-panel" id="ai-panel">
+  <div class="ai-header">
+    <div class="ai-header-ic">🤖</div>
+    <div class="ai-header-text">
+      <div class="ai-header-title">AI-советник</div>
+      <div class="ai-header-sub">Задайте любой вопрос о профессиях</div>
+    </div>
+    <button class="ai-close" onclick="closeAI()">✕</button>
+  </div>
+
+  <div class="ai-messages" id="ai-msgs">
+    <div class="msg ai">
+      <div class="msg-avatar">AI</div>
+      <div>
+        <div class="msg-bubble">
+          Здравствуйте! 👋 Я — AI-советник PROFразвитие. Помогу разобраться в выборе профессии для вашего ребёнка.<br><br>Можете задать любой вопрос: о конкретной специальности, о том как понять интересы ребёнка, или что востребовано сейчас.
+        </div>
+        <div class="msg-time">Сейчас</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-quickq" id="ai-quickq">
+    <button class="qq-btn" onclick="askQuick(this)">Что подойдёт любителю математики?</button>
+    <button class="qq-btn" onclick="askQuick(this)">Какие профессии будут через 10 лет?</button>
+    <button class="qq-btn" onclick="askQuick(this)">Как понять интерес ребёнка?</button>
+    <button class="qq-btn" onclick="askQuick(this)">ВУЗ или курсы — что выбрать?</button>
+  </div>
+
+  <div class="ai-input-area">
+    <textarea class="ai-textarea" id="ai-input" placeholder="Напишите вопрос…" rows="1"></textarea>
+    <button class="ai-send" id="ai-send-btn" onclick="sendMsg()">↑</button>
+  </div>
+</div>
+
+<!-- FAB -->
+<button id="ai-fab" onclick="openAI()">🤖</button>
+
+<script src="../js/parents.js"></script>
+</body>
+</html>

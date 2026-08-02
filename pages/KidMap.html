@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="MoonLiveDT">
+<meta name="description" content="Галактика профессий — путешествуй по космосу и открывай новые профессии. Интерактивная карта для детей на PROFразвитие.">
+<meta property="og:title" content="PROFразвитие — Галактика Профессий">
+<meta property="og:description" content="Исследуй космос и узнавай о профессиях в игровом формате!">
+<meta property="og:image" content="/images/preview-galaxy.jpg">
+<meta property="og:type" content="website">
+<title>PROFразвитие — Галактика Профессий</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/rocket.png">
+<!-- Early mobile detection — runs before body renders to avoid flash -->
+<script>
+(function(){
+  var mob=navigator.maxTouchPoints>0||('ontouchstart' in window)||window.matchMedia('(pointer:coarse)').matches;
+  if(mob){
+    document.documentElement.classList.add('mob');
+    window._IS_MOBILE=true;
+    // Apply to body once DOM is ready
+    document.addEventListener('DOMContentLoaded',function(){
+      document.body.classList.add('mob');
+    });
+  }
+})();
+</script>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="../css/kidmap.css">
+</head>
+<body>
+
+<canvas id="c"></canvas>
+<div id="cur"><div class="ring"></div><div class="dot"></div><div class="trail"></div></div>
+
+<div id="hud">
+  <div id="tl">
+    <div class="panel">🚀 <span style="color:#64C8FF;font-weight:700">Исследователь</span></div>
+    <div class="panel" id="xpp">
+      <span style="color:#ffd700">⭐</span>
+      <span id="xp-val" style="margin-right:4px">XP: 0</span>
+      <div id="xpbar-w"><div id="xpbar"></div></div>
+    </div>
+    <div class="panel" style="color:#9fe">⚡ Кристаллы: <span id="crys-val">0</span>/10</div>
+    <div class="panel" id="boostp">🚀 ТУРБО!</div>
+  <div class="panel" id="shieldp">🛡️ <span id="shield-val">100</span>%<div id="shieldbar-w"><div id="shieldbar" style="width:100%"></div></div></div>
+  <div class="panel" id="visitp" style="display:none;color:#00ff88">🔭 Изучено: <span id="visit-val">0</span>/6</div>
+  <div class="panel" id="devsp" style="display:none;color:#ffd700">⭐ Легенды: <span id="devs-val">0</span>/8</div>
+  <div class="panel" id="anomp" style="color:#ffd700">✨ Аномалии: <span id="anom-val">0</span>/4</div>
+  </div>
+  <div id="scene-label">🌌 ГАЛАКТИКА ПРОФЕССИЙ</div>
+  <button id="back-btn" onclick="goGalaxy()">← Галактика</button>
+  <button id="exit-btn" onclick="history.back()">✕ Выйти</button>
+  <div id="ipr"><span id="ipr-name">Объект</span>Нажми <b style="color:#64C8FF;font-family:'Orbitron',monospace;font-size:10px">E</b> или <b style="color:#64C8FF">кликни</b></div>
+  <div id="ctrl">
+    <span class="ky" id="kw">W</span><span class="ky" id="ka">A</span>
+    <span class="ky" id="ks">S</span><span class="ky" id="kd">D</span>
+    <span class="sep">|</span>
+    <span class="ky" id="ke">E</span>
+    <span class="sep" style="color:rgba(255,255,255,.18)">·</span>
+    <span class="mouse-hint">🖱 клик = взаимодействие</span>
+  </div>
+</div>
+
+<!-- Intro overlay -->
+<div id="intro">
+  <canvas id="intro-bg" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
+  <div id="intro-box" style="position:relative;z-index:1;">
+    <span class="intro-icon">💻</span>
+    <div class="intro-title">ГАЛАКТИКА ПРОФЕССИЙ</div>
+    <div class="intro-sub">Мир будущих карьер</div>
+    <div class="intro-text">
+      Добро пожаловать, Астронавт!<br>
+      Исследуй галактику на корабле и открывай<br>
+      солнечные системы профессий.<br><br>
+      🟢 <b style="color:#00b4ff">Программирование</b> — уже открыта!<br>
+      🔒 Остальные системы — в разработке
+    </div>
+    <div style="width:50px;height:1px;background:linear-gradient(90deg,transparent,rgba(100,200,255,.45),transparent);margin:18px auto 24px;"></div>
+    <button class="intro-btn" id="intro-btn">🚀 НАЧАТЬ ИССЛЕДОВАНИЕ</button>
+  </div>
+</div>
+
+<!-- Hover tooltip -->
+<div id="tooltip">
+  <span id="tooltip-name">—</span>
+  <span id="tooltip-desc">—</span>
+</div>
+
+<!-- Quest panel -->
+<div id="questp"></div>
+
+<!-- Results screen -->
+<div id="results">
+  <div class="res-box">
+    <span class="res-trophy" id="res-trophy">🏆</span>
+    <div class="res-title" id="res-title">СИСТЕМА ИЗУЧЕНА!</div>
+    <div class="res-sub" id="res-sub">Программирование — завершено</div>
+    <div class="res-stats">
+      <div class="res-stat"><span class="res-stat-val" id="res-planets">6/6</span><div class="res-stat-lbl">ПЛАНЕТ ИЗУЧЕНО</div></div>
+      <div class="res-stat"><span class="res-stat-val" id="res-xp">+0</span><div class="res-stat-lbl">XP ПОЛУЧЕНО</div></div>
+      <div class="res-stat"><span class="res-stat-val" id="res-crys">0</span><div class="res-stat-lbl">КРИСТАЛЛОВ</div></div>
+      <div class="res-stat"><span class="res-stat-val" id="res-time">0:00</span><div class="res-stat-lbl">ВРЕМЯ В СИСТЕМЕ</div></div>
+    </div>
+    <div class="res-grade" id="res-grade">⭐⭐⭐ МАСТЕР</div>
+    <button class="res-btn" onclick="closeResults()">🌌 В ГАЛАКТИКУ</button>
+  </div>
+</div>
+
+<!-- Suit customizer -->
+<button id="suit-btn" onclick="toggleSuitPanel()">🧑‍🚀 СКАФАНДР</button>
+<div id="suit-panel">
+  <button class="suit-close" onclick="toggleSuitPanel()">✕</button>
+  <div style="font-family:'Orbitron',monospace;font-size:11px;color:#cc88ff;margin-bottom:14px;letter-spacing:1px;">🎨 КАСТОМИЗАЦИЯ</div>
+  <div class="suit-section">
+    <div class="suit-section-title">Цвет скафандра</div>
+    <div class="suit-swatches" id="suit-colors"></div>
+  </div>
+  <div class="suit-section">
+    <div class="suit-section-title">Значок на шлеме</div>
+    <div class="suit-icons" id="suit-icons-row"></div>
+  </div>
+  <div class="suit-xp-hint" id="suit-xp-hint"></div>
+</div>
+
+<div id="modal">
+  <div class="mbox">
+    <button class="mcl" id="mcl">✕</button>
+
+    <!-- Default layout (planets/systems) -->
+    <div id="m-default-layout">
+      <span id="m-icon">💻</span>
+      <div id="m-title">—</div>
+      <div id="m-sub">—</div>
+      <div id="m-badge" style="display:none">🔒 В разработке</div>
+      <div id="m-desc">—</div>
+    </div>
+    <!-- (dev layout uses same ids, toggled via JS) -->
+
+    <!-- Dev star layout (photo + text side by side) -->
+    <div id="m-dev-layout">
+      <!-- Photo column -->
+      <div>
+        <div class="m-photo-slot" id="m-photo-slot">
+          <div class="m-photo-placeholder" id="m-photo-placeholder">
+            <span>👤</span>
+            <div>Фото</div>
+            <div style="font-size:9px;opacity:.6">img/имя.jpg</div>
+          </div>
+          <img id="m-photo-img" src="" alt="" style="display:none;">
+          <div class="m-photo-ring"></div>
+        </div>
+      </div>
+      <!-- Text column -->
+      <div id="m-dev-text">
+        <div id="m-dev-name" style="font-family:'Orbitron',monospace;font-size:16px;font-weight:900;color:#fff;margin-bottom:4px;text-shadow:0 0 20px rgba(100,200,255,.25);">—</div>
+        <div id="m-dev-field" style="color:#64C8FF;font-size:11px;margin-bottom:8px;opacity:.75;letter-spacing:.5px;">—</div>
+        <div class="m-dev-born" id="m-dev-born"></div>
+        <div class="m-dev-badge" id="m-dev-achievement"></div>
+        <div id="m-dev-bio" style="color:rgba(255,255,255,.68);line-height:1.75;font-size:13px;margin-bottom:0;">—</div>
+      </div>
+    </div>
+
+    <div id="m-acts"></div>
+  </div>
+</div>
+<div id="toasts"></div>
+<div id="zone-badge">⚡ ЗОНА</div>
+<div id="zone-tint"></div>
+<div id="warp-flash"></div>
+<div id="warp"></div>
+
+<div id="touch">
+  <div class="dp">
+    <div></div><div class="db" data-d="up">▲</div><div></div>
+    <div class="db" data-d="left">◀</div><div class="db dbc" data-d="e">E</div><div class="db" data-d="right">▶</div>
+    <div></div><div class="db" data-d="down">▼</div><div></div>
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM TAB BAR -->
+<div id="mob-tabs">
+  <button class="mob-tab active" data-panel="map" onclick="switchMobTab(this,'map')">
+    <span class="mt-ic">🗺</span><span class="mt-lb">Карта</span>
+  </button>
+  <button class="mob-tab" data-panel="status" onclick="switchMobTab(this,'status')">
+    <span class="mt-ic">⭐</span><span class="mt-lb">Статус</span>
+    <span class="mob-tab-badge" id="mtb-status"></span>
+  </button>
+  <button class="mob-tab" data-panel="quests" onclick="switchMobTab(this,'quests')">
+    <span class="mt-ic">📋</span><span class="mt-lb">Задания</span>
+    <span class="mob-tab-badge" id="mtb-quests"></span>
+  </button>
+  <button class="mob-tab" data-panel="suit" onclick="switchMobTab(this,'suit')">
+    <span class="mt-ic">🎨</span><span class="mt-lb">Скафандр</span>
+  </button>
+  <button class="mob-tab" data-panel="info" onclick="switchMobTab(this,'info')">
+    <span class="mt-ic">ℹ️</span><span class="mt-lb">Инфо</span>
+  </button>
+</div>
+
+<!-- MOBILE BOTTOM SHEET -->
+<div id="mob-sheet-overlay" onclick="closeMobSheet()"></div>
+<div id="mob-sheet">
+  <div id="mob-sheet-handle"></div>
+  <div id="mob-sheet-title"><span class="ms-ic" id="mob-sheet-ic">⭐</span><span id="mob-sheet-label">СТАТУС</span></div>
+  <div id="mob-sheet-body"></div>
+</div>
+
+<!-- Mobile zone pill notification -->
+<div id="mob-zone-pill"></div>
+
+<script src="../js/kidmap/01-mobile-detection-and-canvas.js"></script>
+<script src="../js/kidmap/02-world-data.js"></script>
+<script src="../js/kidmap/03-player-and-input.js"></script>
+<script src="../js/kidmap/04-modal-and-toast.js"></script>
+<script src="../js/kidmap/05-scene-transitions-and-interact.js"></script>
+<script src="../js/kidmap/06-update-loop.js"></script>
+<script src="../js/kidmap/07-draw-helpers.js"></script>
+<script src="../js/kidmap/08-draw-system-scene.js"></script>
+<script src="../js/kidmap/09-draw-galaxy-scene.js"></script>
+<script src="../js/kidmap/10-minimaps.js"></script>
+<script src="../js/kidmap/11-loop-and-mobile-ui.js"></script>
+</body>
+</html>

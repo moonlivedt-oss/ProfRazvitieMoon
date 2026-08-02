@@ -1,0 +1,26 @@
+# OS / служебные файлы
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Редакторы и инструменты
+.vscode/
+.idea/
+*.swp
+*~
+
+# Секреты — НИКОГДА не коммитить ключи API
+.env
+.env.*
+!.env.example
+secrets.*
+*.key
+*.pem
+config.local.js
+
+# Логи и временное
+*.log
+npm-debug.log*
+node_modules/
+dist/
+.cache/

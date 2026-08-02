@@ -1,0 +1,511 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f0f1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Юный Код-Архитектор</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="../css/kidgame.css">
+</head>
+<body data-theme="dark">
+
+<!-- ══ MOBILE TOP BAR ══ -->
+<div id="m-topbar">
+  <button class="m-tb-btn m-tb-exit" onclick="exitGame()" title="Выход на главную">
+    <span style="font-size:18px;line-height:1">←</span>
+  </button>
+  <div class="m-title">⬡ Код-Архитектор</div>
+  <button class="m-tb-btn" onclick="openAchievements()" title="Достижения">🏆</button>
+  <button class="m-tb-btn" onclick="openStudio('blocks')" title="Визуальная студия">✦</button>
+  <button class="m-tb-btn m-tb-fs" id="m-fs-btn" onclick="toggleFullscreen()" title="На весь экран">
+    <span id="m-fs-icon">⛶</span>
+  </button>
+</div>
+
+<!-- ══ MOBILE BOTTOM TAB BAR ══ -->
+<div id="m-tabbar">
+  <button class="m-tab active" data-mview="canvas" onclick="switchMView('canvas')">
+    <span class="m-tab-icon">🎨</span>
+    <span>Холст</span>
+  </button>
+  <button class="m-tab" data-mview="editor" onclick="switchMView('editor')">
+    <span class="m-tab-icon">📝</span>
+    <span>Код</span>
+    <span class="m-tab-badge" id="m-badge-errors">0</span>
+  </button>
+  <button class="m-tab" data-mview="tools" onclick="switchMView('tools')">
+    <span class="m-tab-icon">🔧</span>
+    <span>Инструменты</span>
+  </button>
+  <button class="m-tab" data-mview="missions" onclick="switchMView('missions')">
+    <span class="m-tab-icon">🎯</span>
+    <span>Задания</span>
+    <span class="m-tab-badge" id="m-badge-missions">0</span>
+  </button>
+  <button class="m-tab" data-mview="settings" onclick="switchMView('settings')">
+    <span class="m-tab-icon">⚙️</span>
+    <span>Ещё</span>
+  </button>
+</div>
+
+<!-- ══ MOBILE RUN FAB (visible when editor is active) ══ -->
+<button id="m-run-fab" onclick="runCode()" title="Запустить код">▶</button>
+
+<!-- ══ EXIT CONFIRMATION MODAL ══ -->
+<div id="m-exit-modal" onclick="if(event.target===this)closeExitModal()">
+  <div class="em-box">
+    <span class="em-icon">👋</span>
+    <div class="em-title">Выйти из игры?</div>
+    <div class="em-desc">Твой код и прогресс сохранятся. Ты сможешь продолжить в любой момент.</div>
+    <div class="em-btns">
+      <button class="em-btn em-btn-primary" onclick="confirmExit()">← На главную</button>
+      <button class="em-btn em-btn-cancel" onclick="closeExitModal()">Остаться в игре</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── SPLASH SCREEN ── -->
+<div id="splash-screen">
+  <div class="splash-glow"></div>
+  <div class="splash-stars" id="splash-stars"></div>
+  <div class="splash-content">
+    <div class="splash-logo">⬡ Юный<br>Код-Архитектор</div>
+    <div class="splash-subtitle">Учись программировать играя</div>
+    <div class="splash-tags">
+      <span class="splash-tag">🎨 Рисуй фигуры</span>
+      <span class="splash-tag">🎬 Анимации</span>
+      <span class="splash-tag">📝 Код</span>
+      <span class="splash-tag">🏆 Достижения</span>
+    </div>
+    <div class="splash-preview">
+      <canvas id="splash-canvas"></canvas>
+    </div>
+    <div class="splash-choice">
+      <button class="splash-btn splash-btn-tutorial" onclick="startTutorial()">🎓 Пройти обучение</button>
+      <button class="splash-btn splash-btn-skip" onclick="hideSplash()">▶ Продолжить</button>
+    </div>
+  </div>
+</div>
+
+<div id="app">
+  <!-- ── CANVAS ── -->
+  <div id="canvas-area">
+    <div id="canvas-toolbar">
+      <button class="tb-btn" id="trophy-btn" onclick="openAchievements()" title="Достижения">🏆</button>
+      <div class="toolbar-title">⬡ Юный Код-Архитектор</div>
+      <div class="toolbar-gap"></div>
+      <button class="tb-btn accent" onclick="openStudio('blocks')" title="Открыть Визуальную Студию">✦ Студия</button>
+      <button class="tb-btn" onclick="openStudio('background')" title="Фон и стиль">🎨 Фон</button>
+      <button class="tb-btn" id="anim-play-btn" onclick="toggleAnimPlay()" title="Запустить/остановить анимации">▶ Анимация</button>
+      <button class="tb-btn" onclick="exportPNG()" title="Экспорт PNG">📷</button>
+      <button class="tb-btn" onclick="openRef()" title="Справочник">📖</button>
+      <button class="tb-btn" id="voice-btn" onclick="toggleVoice()" title="Голосовой помощник (выкл)">🔇 Голос</button>
+    </div>
+    <div id="canvas-wrapper" data-tool="cursor">
+      <canvas id="main-canvas"></canvas>
+      <canvas id="particle-canvas"></canvas>
+      <div id="obj-popup">
+        <h4>📐 Свойства</h4>
+        <div id="prop-fields"></div>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <button class="btn btn-run btn-sm" onclick="applyObjProps()">✓ Применить</button>
+          <button class="btn btn-ghost btn-sm" onclick="closeObjPopup()">✕</button>
+        </div>
+      </div>
+    </div>
+    <div id="info-bar">
+      <div class="info-chip">🎨 <span id="canvas-info">холст пуст</span></div>
+      <div class="info-chip">⚡ <span id="xp-val">0</span> XP</div>
+      <div id="xp-bar-wrap"><div id="xp-bar-fill" style="width:0%"></div></div>
+      <div class="info-chip">🎯 <span id="info-missions">0/10</span></div>
+      <div class="info-chip" id="anim-status" style="display:none;">🎬 <span>анимация</span></div>
+    </div>
+  </div>
+
+  <!-- ── RESIZE ── -->
+  <div id="resize-handle"></div>
+
+  <!-- ── RIGHT PANEL ── -->
+  <div id="right-panel">
+    <!-- EDITOR -->
+    <div class="panel-block" id="editor-block" style="flex:1 1 auto;display:flex;flex-direction:column;">
+      <div class="panel-header" onclick="toggleBlock('editor-block')">
+        <span>📝</span><span>Редактор</span>
+        <span id="current-file-label" style="display:none;"></span>
+        <span class="chevron" style="margin-left:auto;">▾</span>
+      </div>
+      <div class="panel-body" style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+        <div id="editor-container">
+          <div id="line-numbers">1</div>
+          <div id="editor-inner">
+            <div id="highlight-layer"></div>
+            <textarea id="code-editor" spellcheck="false" placeholder="// Пишите код здесь...&#10;// Или откройте ✦ Студию для визуального редактора&#10;// Ctrl+Enter = запуск"></textarea>
+          </div>
+        </div>
+        <div id="editor-buttons">
+          <button class="btn btn-run" onclick="runCode()">▶ Запуск</button>
+          <button class="btn btn-check" onclick="checkErrors()">🔍</button>
+          <button class="btn btn-clear" onclick="clearCanvas()">🗑</button>
+          <button class="btn btn-undo" onclick="undoAction()" title="Ctrl+Z">↩</button>
+          <button class="btn btn-undo" onclick="redoAction()" title="Ctrl+Y">↪</button>
+          <button class="btn btn-studio" onclick="openStudio('code')">✦ Студия</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ERRORS -->
+    <div class="panel-block" id="errors-block">
+      <div class="panel-header" onclick="toggleBlock('errors-block')">
+        <span>⚠️</span><span>Ошибки</span>
+        <span id="error-count-badge" style="background:var(--error);color:white;border-radius:10px;padding:1px 6px;font-size:10px;display:none;margin-left:auto;">0</span>
+        <span class="chevron" style="margin-left:4px;">▾</span>
+      </div>
+      <div class="panel-body"><div id="errors-list"></div></div>
+    </div>
+
+    <!-- TOOLS -->
+    <div class="panel-block" id="tools-block">
+      <div class="panel-header" onclick="toggleBlock('tools-block')">
+        <span>🔧</span><span>Инструменты</span><span class="chevron" style="margin-left:auto;">▾</span>
+      </div>
+      <div class="panel-body">
+        <div class="tools-row">
+          <button class="tool-btn active" id="tool-cursor" onclick="setTool('cursor')" title="Курсор">🖱️<span class="tl">курсор</span></button>
+          <button class="tool-btn" id="tool-magnifier" onclick="setTool('magnifier')" title="Лупа">🔍<span class="tl">лупа</span></button>
+          <button class="tool-btn" id="tool-hand" onclick="setTool('hand')" title="Рука">✋<span class="tl">рука</span></button>
+          <button class="tool-btn" id="tool-cross" onclick="setTool('cross')" title="Удалить">✂️<span class="tl">удалить</span></button>
+          <button class="tool-btn" id="tool-stamp" onclick="setTool('stamp')" title="Штамп">🔖<span class="tl">штамп</span></button>
+        </div>
+        <div class="tools-row">
+          <button class="tool-btn" id="tool-eyedropper" onclick="setTool('eyedropper')" title="Пипетка">💉<span class="tl">пипетка</span></button>
+          <button class="tool-btn" id="tool-fill" onclick="setTool('fill')" title="Заливка">🪣<span class="tl">заливка</span></button>
+          <button class="tool-btn" id="tool-animate-bg" onclick="toggleBgAnim()" title="Звёздный фон">✨<span class="tl">звёзды</span></button>
+          <button class="tool-btn" onclick="openRef()" title="Справочник">📖<span class="tl">справка</span></button>
+          <button class="tool-btn" onclick="openStudio('animate')" title="Анимации фигур">🎬<span class="tl">движение</span></button>
+        </div>
+        <div id="zoom-info" style="font-size:11px;color:var(--text2);padding:2px 4px;display:flex;align-items:center;gap:8px;margin-top:4px;">
+          <span>🔎 <span id="zoom-pct">100</span>%</span>
+          <input type="range" min="10" max="400" value="100" id="zoom-slider" oninput="setZoomFromSlider(this.value)" style="flex:1;">
+          <button class="btn btn-ghost btn-sm" onclick="resetView()">⌂</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISSIONS -->
+    <div class="panel-block" id="missions-block">
+      <div class="panel-header" onclick="toggleBlock('missions-block')">
+        <span>🎯</span><span>Задания</span>
+        <span id="mission-badge" style="background:var(--accent2);color:#111;border-radius:10px;padding:1px 6px;font-size:10px;margin-left:auto;">0/10</span>
+        <span class="chevron" style="margin-left:4px;">▾</span>
+      </div>
+      <div class="panel-body"><div id="missions-list"></div></div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="panel-block" id="settings-block">
+      <div class="panel-header" onclick="toggleBlock('settings-block')">
+        <span>⚙️</span><span>Настройки</span><span class="chevron" style="margin-left:auto;">▾</span>
+      </div>
+      <div class="panel-body">
+        <div class="setting-row">
+          <label>Режим</label>
+          <div class="toggle-group">
+            <button class="toggle-btn active" id="mode-novice" onclick="setMode('novice')">Незнайка</button>
+            <button class="toggle-btn" id="mode-beginner" onclick="setMode('beginner')">Начинающий</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label>Язык</label>
+          <div class="toggle-group">
+            <button class="toggle-btn active" id="lang-ru" onclick="setLang('ru')">Рус</button>
+            <button class="toggle-btn" id="lang-en" onclick="setLang('en')">Eng</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label>Тема</label>
+          <div class="toggle-group">
+            <button class="toggle-btn" id="theme-light" onclick="setTheme('light')">☀️</button>
+            <button class="toggle-btn active" id="theme-dark" onclick="setTheme('dark')">🌙</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label>Звуки</label>
+          <input type="range" min="0" max="100" value="70" id="sfx-vol" oninput="sfxVol=this.value/100" style="width:70px;">
+          <input type="checkbox" checked id="sfx-on" onchange="sfxEnabled=this.checked">
+        </div>
+        <div class="setting-row" style="margin-top:4px;">
+          <button class="btn btn-ghost btn-sm" onclick="resetProgress()" style="color:var(--error);border-color:var(--error);">⚠️ Сбросить</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MUSIC -->
+    <div class="panel-block" id="music-block">
+      <div class="panel-header" onclick="toggleBlock('music-block')">
+        <span>🎵</span><span>Музыка</span><span class="chevron" style="margin-left:auto;">▾</span>
+      </div>
+      <div class="panel-body">
+        <div class="music-player">
+          <button class="music-btn" onclick="prevTrack()">⏮</button>
+          <button class="music-btn" id="music-play-btn" onclick="toggleMusic()">▶️</button>
+          <button class="music-btn" onclick="nextTrack()">⏭</button>
+          <span class="music-track" id="music-track-name">Нет</span>
+        </div>
+        <div style="padding:4px 0;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2);">
+          🔊 <input type="range" min="0" max="100" value="40" id="music-vol" oninput="setMusicVol(this.value)" style="flex:1;">
+        </div>
+      </div>
+    </div>
+  </div><!-- end right-panel -->
+</div><!-- end #app -->
+
+<!-- ═══════════════════════════════════════
+     VISUAL CODE STUDIO OVERLAY
+═══════════════════════════════════════ -->
+<div id="studio-overlay">
+  <div id="studio-modal">
+    <!-- Header -->
+    <div id="studio-header">
+      <div class="studio-logo">✦ Студия</div>
+      <div class="studio-tabs">
+        <button class="studio-tab active" data-tab="blocks" onclick="switchStudioTab('blocks',this)">🧱 Блоки</button>
+        <button class="studio-tab" data-tab="code" onclick="switchStudioTab('code',this)">📝 Код</button>
+        <button class="studio-tab" data-tab="background" onclick="switchStudioTab('background',this)">🎨 Фон</button>
+        <button class="studio-tab" data-tab="animate" onclick="switchStudioTab('animate',this)">🎬 Анимация</button>
+      </div>
+      <div class="studio-actions">
+        <button class="s-btn s-btn-run" onclick="studioRun()">▶ Запуск</button>
+        <button class="s-btn s-btn-validate" onclick="studioValidate()">🔍 Проверить</button>
+        <button class="s-btn s-btn-insert" onclick="studioInsert()">⬇ Вставить код</button>
+        <button class="s-btn s-btn-close" onclick="closeStudio()">✕</button>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div id="studio-body">
+
+      <!-- ── TAB: BLOCKS ── -->
+      <div id="tab-blocks">
+        <div class="blocks-palette" id="blocks-palette">
+          <div class="palette-section">
+            <div class="palette-section-title">📐 Фигуры</div>
+            <div class="palette-block pb-shape" draggable="true" data-cmd="rect" onclick="addBlock('rect')">
+              <div class="pb-icon">▭</div><div class="pb-texts"><div class="pb-name">Прямоугольник</div><div class="pb-desc">x y ширина высота цвет</div></div>
+            </div>
+            <div class="palette-block pb-shape" draggable="true" data-cmd="circle" onclick="addBlock('circle')">
+              <div class="pb-icon">⭕</div><div class="pb-texts"><div class="pb-name">Круг</div><div class="pb-desc">x y радиус цвет</div></div>
+            </div>
+            <div class="palette-block pb-shape" draggable="true" data-cmd="square" onclick="addBlock('square')">
+              <div class="pb-icon">⬛</div><div class="pb-texts"><div class="pb-name">Квадрат</div><div class="pb-desc">x y сторона цвет</div></div>
+            </div>
+            <div class="palette-block pb-shape" draggable="true" data-cmd="triangle" onclick="addBlock('triangle')">
+              <div class="pb-icon">🔺</div><div class="pb-texts"><div class="pb-name">Треугольник</div><div class="pb-desc">x y основание высота цвет</div></div>
+            </div>
+            <div class="palette-block pb-shape" draggable="true" data-cmd="ellipse" onclick="addBlock('ellipse')">
+              <div class="pb-icon">⬭</div><div class="pb-texts"><div class="pb-name">Эллипс</div><div class="pb-desc">x y rx ry цвет</div></div>
+            </div>
+            <div class="palette-block pb-shape" draggable="true" data-cmd="star" onclick="addBlock('star')">
+              <div class="pb-icon">⭐</div><div class="pb-texts"><div class="pb-name">Звезда</div><div class="pb-desc">x y радиус цвет лучи</div></div>
+            </div>
+            <div class="palette-block pb-shape" draggable="true" data-cmd="line" onclick="addBlock('line')">
+              <div class="pb-icon">╱</div><div class="pb-texts"><div class="pb-name">Линия</div><div class="pb-desc">x1 y1 x2 y2 цвет</div></div>
+            </div>
+            <div class="palette-block pb-shape" draggable="true" data-cmd="arc" onclick="addBlock('arc')">
+              <div class="pb-icon">◜</div><div class="pb-texts"><div class="pb-name">Дуга</div><div class="pb-desc">x y r начало конец цвет</div></div>
+            </div>
+            <div class="palette-block pb-shape" draggable="true" data-cmd="text" onclick="addBlock('text')">
+              <div class="pb-icon">T</div><div class="pb-texts"><div class="pb-name">Текст</div><div class="pb-desc">x y слово размер цвет</div></div>
+            </div>
+          </div>
+          <div class="palette-section">
+            <div class="palette-section-title">🎬 Анимация</div>
+            <div class="palette-block pb-anim" draggable="true" data-cmd="move" onclick="addBlock('move')">
+              <div class="pb-icon">↔️</div><div class="pb-texts"><div class="pb-name">Двигать</div><div class="pb-desc">id ось от до сек</div></div>
+            </div>
+            <div class="palette-block pb-anim" draggable="true" data-cmd="bounce" onclick="addBlock('bounce')">
+              <div class="pb-icon">🏀</div><div class="pb-texts"><div class="pb-name">Прыгать</div><div class="pb-desc">id высота сек</div></div>
+            </div>
+            <div class="palette-block pb-anim" draggable="true" data-cmd="pulse" onclick="addBlock('pulse')">
+              <div class="pb-icon">💓</div><div class="pb-texts"><div class="pb-name">Пульс</div><div class="pb-desc">id мин макс сек</div></div>
+            </div>
+            <div class="palette-block pb-anim" draggable="true" data-cmd="spin" onclick="addBlock('spin')">
+              <div class="pb-icon">🌀</div><div class="pb-texts"><div class="pb-name">Вращать</div><div class="pb-desc">id скорость</div></div>
+            </div>
+            <div class="palette-block pb-anim" draggable="true" data-cmd="fade" onclick="addBlock('fade')">
+              <div class="pb-icon">👻</div><div class="pb-texts"><div class="pb-name">Мигать</div><div class="pb-desc">id мин макс сек</div></div>
+            </div>
+            <div class="palette-block pb-anim" draggable="true" data-cmd="drift" onclick="addBlock('drift')">
+              <div class="pb-icon">🍃</div><div class="pb-texts"><div class="pb-name">Плыть</div><div class="pb-desc">id dx dy сек</div></div>
+            </div>
+          </div>
+          <div class="palette-section">
+            <div class="palette-section-title">🎨 Оформление</div>
+            <div class="palette-block pb-bg" draggable="true" data-cmd="bgcolor" onclick="addBlock('bgcolor')">
+              <div class="pb-icon">🖼️</div><div class="pb-texts"><div class="pb-name">Цвет фона</div><div class="pb-desc">цвет или HEX</div></div>
+            </div>
+            <div class="palette-block pb-bg" draggable="true" data-cmd="gradient" onclick="addBlock('gradient')">
+              <div class="pb-icon">🌅</div><div class="pb-texts"><div class="pb-name">Градиент</div><div class="pb-desc">цвет1 цвет2 угол</div></div>
+            </div>
+            <div class="palette-block pb-bg" draggable="true" data-cmd="opacity" onclick="addBlock('opacity')">
+              <div class="pb-icon">🪟</div><div class="pb-texts"><div class="pb-name">Прозрачность</div><div class="pb-desc">процент (0-100)</div></div>
+            </div>
+          </div>
+          <div class="palette-section">
+            <div class="palette-section-title">🔄 Управление</div>
+            <div class="palette-block pb-ctrl" draggable="true" data-cmd="repeat" onclick="addBlock('repeat')">
+              <div class="pb-icon">🔁</div><div class="pb-texts"><div class="pb-name">Повтор</div><div class="pb-desc">кол-во раз</div></div>
+            </div>
+            <div class="palette-block pb-ctrl" draggable="true" data-cmd="var" onclick="addBlock('var')">
+              <div class="pb-icon">📦</div><div class="pb-texts"><div class="pb-name">Переменная</div><div class="pb-desc">имя = число</div></div>
+            </div>
+          </div>
+        </div>
+        <!-- Drop zone -->
+        <div class="blocks-canvas" id="blocks-canvas">
+          <div class="blocks-empty" id="blocks-empty">
+            <div style="font-size:40px;margin-bottom:8px;">🧱</div>
+            <div style="font-weight:800;">Перетащи блоки сюда</div>
+            <div style="font-size:12px;margin-top:4px;">или кликни на блок в палитре слева</div>
+          </div>
+        </div>
+      </div><!-- end tab-blocks -->
+
+      <!-- ── TAB: CODE ── -->
+      <div id="tab-code">
+        <div id="studio-editor-wrap">
+          <div id="studio-line-nums">1</div>
+          <div id="studio-inner">
+            <div id="studio-highlight"></div>
+            <textarea id="studio-editor" spellcheck="false" placeholder="// Пишите код здесь...&#10;// Будет синхронизирован с основным редактором"></textarea>
+          </div>
+        </div>
+        <div class="studio-code-footer">
+          <button class="s-btn s-btn-run" onclick="studioRun()">▶ Запуск</button>
+          <button class="s-btn s-btn-validate" onclick="studioValidate()">🔍 Проверить</button>
+          <span id="studio-status" style="font-size:11px;color:var(--text2);margin-left:8px;"></span>
+        </div>
+      </div>
+
+      <!-- ── TAB: BACKGROUND ── -->
+      <div id="tab-background">
+        <div class="bg-section">
+          <div class="bg-section-title">🌈 Готовые градиенты</div>
+          <div class="bg-presets" id="bg-presets-list"></div>
+        </div>
+        <div class="bg-section">
+          <div class="bg-section-title">🎨 Свой цвет фона</div>
+          <div class="bg-custom-row">
+            <label>Цвет 1:</label>
+            <input type="color" id="bg-color1" value="#1a1b2e" oninput="previewBg()">
+            <label>Цвет 2:</label>
+            <input type="color" id="bg-color2" value="#0f3460" oninput="previewBg()">
+            <label>Угол:</label>
+            <input type="range" min="0" max="360" value="135" id="bg-angle" oninput="previewBg()" style="width:80px;">
+            <span id="bg-angle-val" style="font-size:11px;color:var(--text2);">135°</span>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:8px;">
+            <button class="s-btn s-btn-insert" onclick="applyBg()">✓ Применить</button>
+            <button class="s-btn s-btn-validate" onclick="resetBg()">✕ Сбросить</button>
+          </div>
+        </div>
+        <div class="bg-section">
+          <div class="bg-section-title">🔲 Узоры</div>
+          <div class="pattern-grid" id="pattern-grid"></div>
+        </div>
+        <div class="bg-section">
+          <div class="bg-section-title">🌟 Эффекты</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="s-btn s-btn-validate" onclick="setBgEffect('stars')">⭐ Звёзды</button>
+            <button class="s-btn s-btn-validate" onclick="setBgEffect('grid')">⊞ Сетка</button>
+            <button class="s-btn s-btn-validate" onclick="setBgEffect('dots')">· Точки</button>
+            <button class="s-btn s-btn-validate" onclick="setBgEffect('none')">✕ Без эффекта</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TAB: ANIMATE ── -->
+      <div id="tab-animate">
+        <div style="margin-bottom:12px;padding:10px;background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.3);border-radius:8px;font-size:12px;color:var(--text2);">
+          <strong style="color:var(--accent4);">Как работает анимация:</strong> Сначала нарисуй фигуры (Запуск), потом назначь им движение здесь и нажми <strong>▶ Анимация</strong> на панели инструментов.
+        </div>
+        <button class="add-anim-btn" onclick="addAnimEntry()">+ Добавить анимацию к фигуре</button>
+        <div class="anim-shape-list" id="anim-list"></div>
+      </div>
+
+    </div><!-- end studio-body -->
+  </div><!-- end studio-modal -->
+</div><!-- end studio-overlay -->
+
+<!-- ── ACHIEVEMENTS PANEL ── -->
+<div id="achievements-panel">
+  <h2>🏆 Достижения</h2>
+  <div class="ach-list" id="ach-list"></div>
+  <button class="ach-close" onclick="closeAchievements()">✕ Закрыть</button>
+</div>
+
+<!-- TOASTS -->
+<div id="ach-toast">
+  <span class="toast-icon" id="toast-icon">🏆</span>
+  <div><div style="font-size:10px;opacity:0.9;">Достижение!</div><div id="toast-name">...</div></div>
+</div>
+<div id="mission-toast">
+  <div class="mt-title">🎯 Задание выполнено!</div>
+  <div class="mt-desc" id="mission-toast-desc">Отличная работа!</div>
+</div>
+
+<!-- REFERENCE MODAL -->
+<div id="ref-modal">
+  <div class="modal-box">
+    <div class="modal-header">📖 Справочник <button class="modal-close" onclick="closeRef()">✕</button></div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchRefTab('shapes',this)">Фигуры</button>
+      <button class="modal-tab" onclick="switchRefTab('anim',this)">Анимация</button>
+      <button class="modal-tab" onclick="switchRefTab('colors',this)">Цвета</button>
+      <button class="modal-tab" onclick="switchRefTab('ideas',this)">Идеи</button>
+    </div>
+    <div class="modal-body" id="ref-body"></div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM -->
+<div id="delete-modal" style="position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:400;display:none;align-items:center;justify-content:center;">
+  <div style="background:var(--panel);border-radius:12px;padding:22px;max-width:300px;border:1px solid var(--border);text-align:center;">
+    <div style="font-size:36px;margin-bottom:10px;">🗑️</div>
+    <div style="font-weight:800;font-size:15px;margin-bottom:6px;">Удалить объект?</div>
+    <div style="font-size:11px;color:var(--text2);margin-bottom:14px;">Код останется в файле.</div>
+    <div style="display:flex;gap:8px;justify-content:center;">
+      <button class="btn btn-clear" onclick="confirmDelete()">Удалить</button>
+      <button class="btn btn-ghost" onclick="cancelDelete()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/kidgame/01-state-and-canvas.js"></script>
+<script src="../js/kidgame/02-parser-and-runner.js"></script>
+<script src="../js/kidgame/03-background-studio.js"></script>
+<script src="../js/kidgame/04-visual-code-studio.js"></script>
+<script src="../js/kidgame/05-tools-and-interactions.js"></script>
+<script src="../js/kidgame/06-file-system.js"></script>
+<script src="../js/kidgame/07-syntax-and-settings.js"></script>
+<script src="../js/kidgame/08-achievements-and-missions.js"></script>
+<script src="../js/kidgame/09-audio.js"></script>
+<script src="../js/kidgame/10-reference-modal.js"></script>
+<script src="../js/kidgame/11-persistence-and-panel-resize.js"></script>
+<script src="../js/kidgame/12-splash-screen.js"></script>
+<script src="../js/kidgame/13-voice-assistant.js"></script>
+<script src="../js/kidgame/14-tutorial.js"></script>
+
+<!-- ── TUTORIAL OVERLAY ── -->
+<div id="tutorial-overlay">
+  <div id="tutorial-dim"></div>
+  <div id="tutorial-dialog"></div>
+</div>
+
+</body>
+</html>
